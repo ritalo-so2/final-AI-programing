@@ -1,14 +1,134 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    
+    <meta name="theme-color" content="#8e2a26">
+    <title>今日心運籤</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    
 </head>
 <body>
-    
+    <main class="page-shell">
+        <header class="brand" aria-label="網站標題">
+            <div class="brand-mark" aria-hidden="true">運</div>
+            <div>
+                <p>今日心運籤</p>
+                <span>MOOD FORTUNE</span>
+            </div>
+        </header>
+
+        <section class="fortune-layout" aria-live="polite">
+            <div class="intro">
+                <p class="eyebrow">心情選一選</p>
+                <h1>今天的運勢<br><em>由心定奪</em></h1>
+                <p class="subtitle">請誠實面對此刻的心情，<br>抽出一張屬於你的今日籤詩。</p>
+            </div>
+
+            <div class="selection-panel" id="selectionPanel">
+                <p class="step-label"><span>01</span> 你現在心情如何？</p>
+                <div class="mood-options" role="radiogroup" aria-label="選擇心情">
+                    <button class="mood-card good" type="button" role="radio" aria-checked="false" data-mood="good">
+                        <span class="mood-icon" aria-hidden="true">☀</span>
+                        <span class="mood-name">心情很好</span>
+                        <span class="mood-note">正該乘風破浪</span>
+                    </button>
+                    <button class="mood-card bad" type="button" role="radio" aria-checked="false" data-mood="bad">
+                        <span class="mood-icon" aria-hidden="true">☁</span>
+                        <span class="mood-name">心情不好</span>
+                        <span class="mood-note">需要一點溫暖</span>
+                    </button>
+                </div>
+                <button class="draw-button" id="drawButton" type="button" disabled>
+                    <span>為我求籤</span>
+                    <span class="draw-arrow" aria-hidden="true">→</span>
+                </button>
+            </div>
+
+            <article class="result-card" id="resultCard" aria-hidden="true">
+                <button class="close-result" id="closeResult" type="button" aria-label="重新選擇">×</button>
+                <div class="paper-top"></div>
+                <p class="result-kind" id="resultKind">今日籤詩</p>
+                <div class="seal" id="resultSeal" aria-hidden="true">吉</div>
+                <blockquote id="resultText"></blockquote>
+                <p class="result-advice" id="resultAdvice"></p>
+                <button class="again-button" id="againButton" type="button">再抽一次</button>
+            </article>
+        </section>
+
+        <footer>
+            <span>心情即籤，所求皆在心中</span>
+            <span class="footer-line"></span>
+            <span id="dateText"></span>
+        </footer>
+    </main>
+
+    <script>
+        const goodRoasts = [
+            ["你今天狀態這麼好，連手機自動亮屏都以為你是明星。", "別得意，真正的考驗是別把這份帥氣浪費在躺平上。"],
+            ["你確實很有料，只是料太多，腦袋偶爾要排隊。", "今天適合適度收斂，否則魅力會變成強制光環。"],
+            ["看你這麼開心，連地上的影子都想跟著蹦蹦跳。", "保持這股勁，記得偶爾帶路給跟在後面的夥伴。"],
+            ["今天你的運氣很旺，連找零都比別人準。", "旺到不行也別忘了謙虛，災難最愛找最得意的人。"],
+            ["你這股自信，連鏡子都忍不住多看兩眼。", "請把自信帶去完成清單，不是帶去挑戰紅燈。"]
+        ];
+
+        const badPraises = [
+            ["你不是今天才撐得住，過去那些你以為撐不過的日子，也被你一路走完了。", "現在允許自己慢一點，前方的路沒有在催你。"],
+            ["就算今天只完成了一件小事，那也是真真切切的進步。", "你的努力一直在，別讓一時的烏雲否定整片天空。"],
+            ["你比想像中堅強，也比自己以為的溫柔。", "好好休息不是放棄，是為下一次出發蓄力。"],
+            ["今天的你也值得被好好對待，尤其是被自己。", "給自己一點耐心，你正在學會與不完美相處。"],
+            ["陰天不會永遠停留在頭頂，現在的難過終有一條出口。", "先照顧好自己，剩下的事明天再從容解決。"]
+        ];
+
+        const moodCards = document.querySelectorAll(".mood-card");
+        const drawButton = document.getElementById("drawButton");
+        const resultCard = document.getElementById("resultCard");
+        const closeResult = document.getElementById("closeResult");
+        const againButton = document.getElementById("againButton");
+        let selectedMood = null;
+
+        document.getElementById("dateText").textContent =
+            new Intl.DateTimeFormat("zh-TW", { year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+
+        moodCards.forEach(card => {
+            card.addEventListener("click", () => {
+                selectedMood = card.dataset.mood;
+                moodCards.forEach(item => item.setAttribute("aria-checked", "false"));
+                card.setAttribute("aria-checked", "true");
+                drawButton.disabled = false;
+            });
+        });
+
+        function drawFortune() {
+            if (!selectedMood) return;
+            const pool = selectedMood === "good" ? goodRoasts : badPraises;
+            const fortune = pool[Math.floor(Math.random() * pool.length)];
+
+            document.getElementById("resultKind").textContent =
+                selectedMood === "good" ? "今日搶眼籤" : "今日療癒籤";
+            document.getElementById("resultSeal").textContent =
+                selectedMood === "good" ? "笑" : "暖";
+            document.getElementById("resultText").textContent = fortune[0];
+            document.getElementById("resultAdvice").textContent = fortune[1];
+            resultCard.classList.add("is-visible");
+            resultCard.setAttribute("aria-hidden", "false");
+            drawButton.blur();
+        }
+
+        drawButton.addEventListener("click", drawFortune);
+        againButton.addEventListener("click", drawFortune);
+
+        function resetSelection() {
+            resultCard.classList.remove("is-visible");
+            resultCard.setAttribute("aria-hidden", "true");
+            selectedMood = null;
+            moodCards.forEach(item => item.setAttribute("aria-checked", "false"));
+            drawButton.disabled = true;
+        }
+
+        closeResult.addEventListener("click", resetSelection);
+    </script>
 </body>
 </html>

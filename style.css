@@ -111,13 +111,18 @@ body::after {
 
 .fortune-stage {
     display: grid;
-    grid-template-columns: 1fr 420px;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    justify-items: center;
+    gap: 24px;
+    padding: 24px 0;
     position: relative;
 }
 
 .choice-area {
-    padding-left: 56px;
+    padding-left: 0;
+    text-align: center;
 }
 
 .chapter {
@@ -148,6 +153,7 @@ body::after {
     display: grid;
     grid-template-columns: repeat(2, 190px);
     gap: 16px;
+    justify-content: center;
 }
 
 .mood-card {
@@ -227,23 +233,23 @@ body::after {
 
 .omikuji-area {
     width: 340px;
-    height: 480px;
+    height: 330px;
     justify-self: center;
     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    padding-bottom: 14px;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    place-items: center;
 }
 
 .torii {
     position: absolute;
     width: 280px;
     height: 390px;
-    left: 30px;
+    left: calc(50% - 140px);
     top: 0;
     opacity: 0.12;
+    pointer-events: none;
 }
 
 .torii-top,
@@ -289,9 +295,30 @@ body::after {
     height: 270px;
     position: relative;
     z-index: 2;
-    margin-bottom: 18px;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
     filter: drop-shadow(0 16px 12px rgba(45, 42, 31, 0.18));
     transform-origin: 50% 80%;
+    transform: scale(var(--cylinder-scale, 1));
+}
+
+.fortune-cylinder[role="button"] {
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.fortune-cylinder[role="button"]:not([aria-disabled="true"]):hover {
+    filter: drop-shadow(0 18px 15px rgba(45, 42, 31, 0.26));
+}
+
+.fortune-cylinder[role="button"]:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 6px;
+}
+
+.fortune-cylinder[aria-disabled="true"] {
+    cursor: not-allowed;
 }
 
 .cylinder-cap {
@@ -377,9 +404,134 @@ body::after {
     animation: stickJiggle 125ms ease-in-out 10 alternate;
 }
 
+.drawer-cabinet {
+    position: relative;
+    z-index: 3;
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    padding: 14px 14px 16px;
+    border: 5px solid #6c3028;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 42px, rgba(255, 227, 183, 0.06) 43px 45px),
+        #8b4937;
+    box-shadow: inset 0 0 0 2px #b27955, 0 14px 22px rgba(45, 42, 31, 0.2);
+}
+
+.cabinet-title {
+    margin: 0 0 10px;
+    color: #f0dfbd;
+    text-align: center;
+    font-family: "Noto Serif TC", serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+}
+
+.drawer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.fortune-drawer {
+    min-width: 0;
+    height: 48px;
+    padding: 0;
+    border: 2px solid #593027;
+    background: linear-gradient(145deg, #a96449, #81402f);
+    box-shadow: inset 0 2px 3px rgba(255, 225, 180, 0.13), 0 2px 0 #572d25;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 450ms cubic-bezier(.2,.75,.25,1), background 250ms ease;
+}
+
+.fortune-drawer:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+}
+
+.fortune-drawer:not(:disabled):hover,
+.fortune-drawer.is-selected {
+    border-color: #e3c88f;
+    background: linear-gradient(145deg, #bc7956, #99523b);
+    box-shadow: 0 0 0 2px rgba(239, 211, 157, 0.45), 0 3px 8px rgba(40, 24, 16, 0.3);
+}
+
+.fortune-drawer span {
+    width: 23px;
+    height: 23px;
+    border: 1px solid #d3b88a;
+    border-radius: 50%;
+    color: #f1dfbd;
+    display: grid;
+    place-items: center;
+    font-family: "Noto Serif TC", serif;
+    font-size: 9px;
+}
+
+.fortune-drawer.is-open {
+    z-index: 1;
+    background: #d7c49c;
+    transform: translateY(9px) scale(1.05);
+    box-shadow: 0 7px 10px rgba(37, 27, 21, 0.28);
+    opacity: 1;
+    cursor: default;
+}
+
+.fortune-drawer.is-open span {
+    border-color: #8e3029;
+    color: #8e3029;
+}
+
+.number-stick {
+    position: absolute;
+    z-index: 5;
+    top: 28px;
+    left: 50%;
+    width: 54px;
+    height: 138px;
+    padding: 12px 0;
+    border: 1px solid #b7a47c;
+    background: linear-gradient(90deg, #d5c49e, #f3e8c9 42%, #d9c9a7);
+    color: #8e3029;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 14px rgba(45, 42, 31, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 30px) rotate(9deg);
+}
+
+.number-stick.is-visible {
+    visibility: visible;
+    animation: stickReveal 550ms cubic-bezier(.2,.75,.25,1) forwards;
+}
+
+.number-stick span {
+    font-family: "Noto Serif TC", serif;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    writing-mode: vertical-rl;
+}
+
+.number-stick strong {
+    font-family: "Noto Serif TC", serif;
+    font-size: 25px;
+}
+
+@keyframes stickReveal {
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) rotate(3deg);
+    }
+}
+
 @keyframes shake {
-    0% { transform: rotate(-9deg) translateX(-5px); }
-    100% { transform: rotate(9deg) translateX(5px); }
+    0% { transform: rotate(-9deg) translateX(-5px) scale(var(--cylinder-scale, 1)); }
+    100% { transform: rotate(9deg) translateX(5px) scale(var(--cylinder-scale, 1)); }
 }
 
 @keyframes stickJiggle {
@@ -389,8 +541,12 @@ body::after {
 .draw-button {
     position: relative;
     z-index: 4;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
     width: 150px;
     height: 48px;
+    margin-top: 10px;
     border: 1px solid var(--indigo);
     background: var(--indigo);
     color: #f5f0df;
@@ -408,6 +564,16 @@ body::after {
 .draw-button:disabled {
     opacity: 0.35;
     cursor: not-allowed;
+}
+
+.draw-button:disabled.await-drawer {
+    width: 240px;
+    border-color: var(--gold);
+    background: var(--gold);
+    color: #fffaf0;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    opacity: 1;
 }
 
 .omikuji-paper {
@@ -573,8 +739,10 @@ footer {
     }
 
     .omikuji-area {
-        width: 300px;
-        height: 410px;
+        width: 340px;
+        height: 330px;
+        grid-template-columns: 1fr;
+        --cylinder-scale: 0.85;
     }
 
     .omikuji-paper {
@@ -633,8 +801,9 @@ footer {
     }
 
     .omikuji-area {
-        height: 390px;
-        transform: scale(0.92);
+        width: min(340px, 100%);
+        height: 310px;
+        --cylinder-scale: 0.72;
     }
 
     .omikuji-paper {
@@ -645,5 +814,581 @@ footer {
     .omikuji-paper blockquote {
         font-size: 18px;
         min-height: 120px;
+    }
+}
+
+.step-panel[hidden],
+.step-actions button[hidden] {
+    display: none !important;
+}
+
+.step-panel {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.step-panel h1 {
+    margin: 0;
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1.35;
+    letter-spacing: 0.08em;
+}
+
+.mood-step .choice-area {
+    width: 100%;
+}
+
+.mood-step .mood-options {
+    margin: 0 auto;
+}
+
+.mood-step > .step-button {
+    margin-top: 24px;
+}
+
+.step-progress {
+    width: min(560px, 100%);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+
+.progress-step {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #929185;
+    font-family: "Noto Serif TC", serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+}
+
+.progress-step span {
+    width: 29px;
+    height: 29px;
+    border: 1px solid #b7b3a5;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 10px;
+    letter-spacing: 0;
+}
+
+.progress-step.is-current {
+    color: var(--red);
+}
+
+.progress-step.is-current span {
+    border-color: var(--red);
+    background: var(--red);
+    color: #fff8e9;
+}
+
+.progress-step.is-complete span {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.shake-step .chapter,
+.drawer-step .chapter {
+    margin-bottom: 10px;
+}
+
+.shake-step .instruction,
+.drawer-step .instruction {
+    margin: 10px 0 18px;
+}
+
+.shake-step .omikuji-area {
+    width: min(340px, 100%);
+    height: 330px;
+    margin: 0 auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+}
+
+.shake-step .torii {
+    left: calc(50% - 140px);
+}
+
+.shake-step .number-stick {
+    left: 50%;
+}
+
+.step-status {
+    min-height: 24px;
+    margin: 0 0 12px;
+    color: #75796f;
+    font-family: "Noto Serif TC", serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+}
+
+.step-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.step-button {
+    min-height: 46px;
+    padding: 0 22px;
+    border: 1px solid var(--indigo);
+    font-family: "Noto Serif TC", serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: background 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+.primary-step-button {
+    background: var(--indigo);
+    color: #f5f0df;
+}
+
+.primary-step-button:not(:disabled):hover {
+    background: #244249;
+}
+
+.secondary-step-button {
+    background: transparent;
+    color: var(--indigo);
+}
+
+.secondary-step-button:not(:disabled):hover {
+    background: rgba(23, 44, 49, 0.08);
+}
+
+.step-button:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+.step-actions .draw-button {
+    margin-top: 0;
+}
+
+.drawn-number-badge {
+    margin: 0 0 14px;
+    color: #75796f;
+    font-family: "Noto Serif TC", serif;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+}
+
+.drawn-number-badge strong {
+    margin-left: 8px;
+    color: var(--red);
+    font-size: 20px;
+}
+
+.drawer-step .drawer-cabinet {
+    width: min(440px, 100%);
+    padding: 18px 22px 22px;
+}
+
+.drawer-step .cabinet-title {
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.drawer-step .drawer-grid {
+    gap: 9px;
+}
+
+.drawer-step .fortune-drawer {
+    height: 60px;
+}
+
+.drawer-step > .step-button {
+    margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+    .step-progress {
+        max-width: 500px;
+    }
+
+    .shake-step .omikuji-area {
+        height: 330px;
+    }
+}
+
+@media (max-width: 520px) {
+    .fortune-stage {
+        gap: 18px;
+    }
+
+    .step-progress {
+        gap: 2px;
+    }
+
+    .progress-step {
+        gap: 5px;
+        font-size: 10px;
+    }
+
+    .progress-step span {
+        width: 25px;
+        height: 25px;
+    }
+
+    .step-panel h1 {
+        font-size: 34px;
+    }
+
+    .shake-step .omikuji-area {
+        height: 310px;
+    }
+
+    .step-actions {
+        gap: 8px;
+    }
+
+    .step-button {
+        padding: 0 14px;
+    }
+
+    .drawer-step .drawer-cabinet {
+        padding: 14px 12px 18px;
+    }
+
+    .drawer-step .fortune-drawer {
+        height: 52px;
+    }
+}
+
+.home-brand {
+    width: fit-content;
+    color: inherit;
+    text-decoration: none;
+}
+
+.home-brand:hover p {
+    color: var(--red);
+}
+
+.portal-shell {
+    grid-template-rows: 96px 1fr 64px;
+}
+
+.home-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 0 64px;
+}
+
+.home-intro {
+    margin-bottom: 38px;
+    text-align: center;
+}
+
+.home-intro .chapter {
+    margin-bottom: 14px;
+}
+
+.home-intro h1,
+.coming-soon h1 {
+    margin: 0;
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.35;
+    letter-spacing: 0.08em;
+}
+
+.home-description {
+    margin: 14px 0 0;
+    color: #75796f;
+    font-family: "Noto Serif TC", serif;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+}
+
+.entry-grid {
+    width: min(100%, 1050px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.entry-card {
+    min-height: 320px;
+    padding: 22px 24px 24px;
+    border: 1px solid rgba(32, 43, 43, 0.18);
+    background: rgba(246, 242, 229, 0.66);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(45, 42, 31, 0.035);
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.entry-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(32, 43, 43, 0.35);
+    box-shadow: 0 16px 32px rgba(45, 42, 31, 0.1);
+}
+
+.entry-fortune:hover {
+    border-color: rgba(163, 58, 50, 0.55);
+}
+
+.entry-food:hover {
+    border-color: rgba(104, 119, 80, 0.65);
+}
+
+.entry-holiday:hover {
+    border-color: rgba(78, 111, 124, 0.65);
+}
+
+.entry-topline {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #89897e;
+    font-family: "Noto Serif TC", serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+}
+
+.entry-tag {
+    padding: 5px 9px;
+    border: 1px solid rgba(156, 132, 88, 0.45);
+    color: var(--gold);
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+}
+
+.entry-fortune .entry-tag {
+    border-color: rgba(163, 58, 50, 0.35);
+    color: var(--red);
+}
+
+.entry-icon {
+    width: 62px;
+    height: 62px;
+    margin: 25px 0 16px;
+    border: 1px solid rgba(163, 58, 50, 0.55);
+    border-radius: 50%;
+    color: var(--red);
+    display: grid;
+    place-items: center;
+    font-family: "Noto Serif TC", serif;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.entry-food .entry-icon {
+    border-color: rgba(104, 119, 80, 0.62);
+    color: #687750;
+}
+
+.entry-holiday .entry-icon {
+    border-color: rgba(78, 111, 124, 0.62);
+    color: #4e6f7c;
+}
+
+.entry-title {
+    font-family: "Noto Serif TC", serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+}
+
+.entry-description {
+    margin-top: 9px;
+    color: #77796f;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.entry-action {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 20px;
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "Noto Serif TC", serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+}
+
+.entry-food .entry-action {
+    color: #687750;
+}
+
+.entry-holiday .entry-action {
+    color: #4e6f7c;
+}
+
+.coming-soon {
+    width: min(760px, 100%);
+    margin: auto;
+    padding: 64px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.coming-soon-mark {
+    width: 82px;
+    height: 82px;
+    margin: 10px 0 22px;
+    border: 1px solid rgba(156, 132, 88, 0.6);
+    border-radius: 50%;
+    color: var(--gold);
+    display: grid;
+    place-items: center;
+    font-family: "Noto Serif TC", serif;
+    font-size: 36px;
+}
+
+.coming-soon h1 {
+    font-size: clamp(34px, 4vw, 52px);
+}
+
+.coming-soon > p:not(.chapter) {
+    margin: 16px 0 0;
+    color: #75796f;
+    font-family: "Noto Serif TC", serif;
+    font-size: 14px;
+    line-height: 2;
+    letter-spacing: 0.08em;
+}
+
+.coming-soon-label {
+    margin: 22px 0 26px;
+    padding: 7px 13px;
+    border: 1px solid rgba(156, 132, 88, 0.45);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+}
+
+.coming-soon .step-button {
+    min-width: 140px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+@media (max-width: 900px) {
+    .home-main {
+        padding: 44px 0 52px;
+    }
+
+    .entry-grid {
+        max-width: 560px;
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .entry-card {
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        grid-template-rows: auto auto auto;
+        column-gap: 18px;
+        padding: 18px 20px;
+    }
+
+    .entry-topline {
+        grid-column: 1 / -1;
+    }
+
+    .entry-icon {
+        grid-column: 1;
+        grid-row: 2 / span 2;
+        width: 58px;
+        height: 58px;
+        margin: 18px 0 0;
+    }
+
+    .entry-title {
+        grid-column: 2;
+        align-self: end;
+        margin-top: 16px;
+        font-size: 19px;
+    }
+
+    .entry-description {
+        grid-column: 2;
+        margin-top: 5px;
+    }
+
+    .entry-action {
+        grid-column: 1 / -1;
+        padding-top: 14px;
+    }
+}
+
+@media (max-width: 520px) {
+    .portal-shell {
+        grid-template-rows: 82px 1fr 52px;
+    }
+
+    .home-main {
+        padding: 36px 0;
+    }
+
+    .home-intro {
+        margin-bottom: 27px;
+    }
+
+    .home-intro h1 {
+        font-size: 34px;
+    }
+
+    .home-description {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .entry-card {
+        grid-template-columns: 58px 1fr;
+        column-gap: 14px;
+        padding: 16px;
+    }
+
+    .entry-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 22px;
+    }
+
+    .entry-title {
+        font-size: 17px;
+    }
+
+    .entry-description {
+        font-size: 11px;
+    }
+
+    .coming-soon {
+        padding: 40px 10px;
     }
 }

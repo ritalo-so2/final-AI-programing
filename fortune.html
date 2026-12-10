@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172c31">
+    <title>心境御籤｜心境生活所</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="shrine">
+        <header class="topbar">
+            <div class="crest" aria-hidden="true">
+                <span></span><span></span>
+            </div>
+            <a class="brand home-brand" href="index.html" aria-label="返回心境生活所首頁">
+                <p>心境御籤</p>
+                <small>返回功能首頁</small>
+            </a>
+            <time id="dateText"></time>
+        </header>
+
+        <section class="fortune-stage" aria-live="polite">
+            <ol class="step-progress" aria-label="求籤步驟">
+                <li class="progress-step is-current" data-step-marker="1" aria-current="step">
+                    <span>01</span>選心情
+                </li>
+                <li class="progress-step" data-step-marker="2">
+                    <span>02</span>搖籤
+                </li>
+                <li class="progress-step" data-step-marker="3">
+                    <span>03</span>取籤
+                </li>
+            </ol>
+
+            <div class="step-panel mood-step" data-step-panel="1">
+                <div class="choice-area" id="choiceArea">
+                    <p class="chapter">第一章　心</p>
+                    <h1>此刻的心境。</h1>
+                    <p class="instruction">請選擇此刻的心情。</p>
+
+                    <div class="mood-options" role="radiogroup" aria-label="選擇心情">
+                        <button class="mood-card" type="button" role="radio" aria-checked="false" data-mood="good">
+                            <span class="moon" aria-hidden="true"></span>
+                            <span class="mood-label">心情很好</span>
+                            <span class="mood-sub">晴朗心境</span>
+                        </button>
+                        <button class="mood-card" type="button" role="radio" aria-checked="false" data-mood="bad">
+                            <span class="cloud" aria-hidden="true"></span>
+                            <span class="mood-label">心情不好</span>
+                            <span class="mood-sub">陰霾心境</span>
+                        </button>
+                    </div>
+                </div>
+                <button class="step-button primary-step-button" id="continueToShake" type="button" disabled>
+                    選好了，前往搖籤
+                </button>
+            </div>
+
+            <div class="step-panel shake-step" data-step-panel="2" hidden>
+                <p class="chapter">第二章　抽籤</p>
+                <h1>搖出你的籤號。</h1>
+                <p class="instruction">點擊籤筒或下方按鈕，搖出一根數字籤。</p>
+
+                <div class="omikuji-area">
+                    <div class="torii" aria-hidden="true">
+                        <span class="torii-top"></span>
+                        <span class="torii-beam"></span>
+                        <span class="torii-left"></span>
+                        <span class="torii-right"></span>
+                    </div>
+
+                    <div class="fortune-cylinder" id="fortuneCylinder" role="button" tabindex="-1"
+                        aria-label="搖動籤筒抽籤" aria-disabled="true">
+                        <div class="cylinder-cap">
+                            <span class="character">結</span>
+                        </div>
+                        <div class="sticks" aria-hidden="true">
+                            <i></i><i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                        <div class="cylinder-body">
+                            <span>御神籤</span>
+                        </div>
+                        <div class="cylinder-base"></div>
+                    </div>
+                    <div class="number-stick" id="numberStick" aria-live="polite">
+                        <span>籤號</span>
+                        <strong id="stickNumber"></strong>
+                    </div>
+                </div>
+                <p class="step-status" id="shakeStatus" aria-live="polite">點擊籤筒或按下按鈕，抽出你的數字籤。</p>
+                <div class="step-actions">
+                    <button class="step-button secondary-step-button" id="backToMood" type="button">返回選心情</button>
+                    <button class="draw-button" id="drawButton" type="button">搖動求籤</button>
+                    <button class="step-button primary-step-button" id="continueToDrawer" type="button" hidden disabled>
+                        前往籤櫃
+                    </button>
+                </div>
+            </div>
+
+            <div class="step-panel drawer-step" data-step-panel="3" hidden>
+                <p class="chapter">第三章　取籤</p>
+                <h1>找到你的籤紙。</h1>
+                <p class="instruction" id="drawerInstruction"></p>
+                <p class="drawn-number-badge">抽出的籤號 <strong id="drawerNumber"></strong></p>
+                <div class="drawer-cabinet" role="group" aria-labelledby="cabinetTitle">
+                    <p class="cabinet-title" id="cabinetTitle">請按下同號抽屜取籤</p>
+                    <div class="drawer-grid">
+                        <button class="fortune-drawer" type="button" data-drawer="1" aria-label="第 1 號抽屜" disabled><span>01</span></button>
+                        <button class="fortune-drawer" type="button" data-drawer="2" aria-label="第 2 號抽屜" disabled><span>02</span></button>
+                        <button class="fortune-drawer" type="button" data-drawer="3" aria-label="第 3 號抽屜" disabled><span>03</span></button>
+                        <button class="fortune-drawer" type="button" data-drawer="4" aria-label="第 4 號抽屜" disabled><span>04</span></button>
+                        <button class="fortune-drawer" type="button" data-drawer="5" aria-label="第 5 號抽屜" disabled><span>05</span></button>
+                    </div>
+                </div>
+                <button class="step-button secondary-step-button" id="backToShake" type="button">返回搖籤</button>
+            </div>
+
+            <article class="omikuji-paper" id="resultCard" aria-hidden="true">
+                <button class="close-result" id="closeResult" type="button" aria-label="回到籤櫃">×</button>
+                <div class="paper-hole" aria-hidden="true"></div>
+                <p class="paper-kicker" id="resultKind">御神籤</p>
+                <div class="paper-seal" id="resultSeal">吉</div>
+                <div class="paper-rule"></div>
+                <blockquote id="resultText"></blockquote>
+                <p class="paper-advice" id="resultAdvice"></p>
+                <button class="again-button" id="againButton" type="button">重新求籤</button>
+            </article>
+        </section>
+
+        <footer>
+            <span>心境所指，皆由心定。</span>
+            <span class="footer-mark">願</span>
+        </footer>
+    </main>
+
+    <script>
+        const goodRoasts = [
+            ["你今天好到連影子都跟著你趾高氣揚。", "別得意忘形，真正的考驗才剛開始。"],
+            ["你這麼有自信，連鏡子都忍不住多看兩眼。", "有餘裕就多幫助身邊的人，運氣會更穩。"],
+            ["今天的你閃閃發光，只是亮得有點刺眼。", "別浪費這股力量，選一件真正想完成的事。"],
+            ["連手機通知今天都乖乖排隊等你回覆。", "順勢而為可以，但別忘記保持分寸。"],
+            ["你今天的興奮程度，需要有人踩煞車。", "帶著笑意謹慎前進，好運自然會站在你這邊。"]
+        ];
+
+        const badPraises = [
+            ["你一路走到今天已經很不容易，每一步都沒有白費。", "現在允許自己休息，回復也是向前的準備。"],
+            ["再小的進步也是確實的前進。", "別責怪自己，今天好好過一個平靜的日子。"],
+            ["陰霾遮住的心，終有陽光照進來的一天。", "現在不必逞強，溫柔地照顧自己吧。"],
+            ["你比自己想像得堅強，也比自己以為的溫柔。", "今天的困難終會化作明日的力量。"],
+            ["看似失去的地方，仍有新的芽正在萌生。", "深呼吸，剩下的事情可以慢慢來。"]
+        ];
+
+        const moodCards = document.querySelectorAll(".mood-card");
+        const stepPanels = document.querySelectorAll(".step-panel");
+        const stepMarkers = document.querySelectorAll(".progress-step");
+        const continueToShake = document.getElementById("continueToShake");
+        const backToMood = document.getElementById("backToMood");
+        const continueToDrawer = document.getElementById("continueToDrawer");
+        const backToShake = document.getElementById("backToShake");
+        const drawButton = document.getElementById("drawButton");
+        const cylinder = document.getElementById("fortuneCylinder");
+        const resultCard = document.getElementById("resultCard");
+        const numberStick = document.getElementById("numberStick");
+        const drawers = document.querySelectorAll(".fortune-drawer");
+        const cabinetTitle = document.getElementById("cabinetTitle");
+        const shakeStatus = document.getElementById("shakeStatus");
+        const cabinetInstruction = "請先搖出籤號，再按下相同號碼的抽屜。";
+        let selectedMood = null;
+        let drawnNumber = null;
+        let currentStep = 1;
+        let phase = "mood";
+
+        document.getElementById("dateText").textContent =
+            new Intl.DateTimeFormat("zh-TW", { year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+
+        function showStep(step) {
+            currentStep = step;
+            stepPanels.forEach(panel => {
+                panel.hidden = Number(panel.dataset.stepPanel) !== step;
+            });
+            stepMarkers.forEach(marker => {
+                const isCurrent = Number(marker.dataset.stepMarker) === step;
+                marker.classList.toggle("is-current", isCurrent);
+                marker.classList.toggle("is-complete", Number(marker.dataset.stepMarker) < step);
+                if (isCurrent) {
+                    marker.setAttribute("aria-current", "step");
+                } else {
+                    marker.removeAttribute("aria-current");
+                }
+            });
+        }
+
+        function setCylinderEnabled(enabled) {
+            cylinder.setAttribute("aria-disabled", String(!enabled));
+            cylinder.tabIndex = enabled ? 0 : -1;
+            cylinder.setAttribute("aria-label", enabled ? "點擊搖動籤筒抽籤" : "籤筒目前無法使用");
+        }
+
+        moodCards.forEach(card => {
+            card.addEventListener("click", () => {
+                if (currentStep !== 1) return;
+                selectedMood = card.dataset.mood;
+                moodCards.forEach(item => item.setAttribute("aria-checked", "false"));
+                card.setAttribute("aria-checked", "true");
+                continueToShake.disabled = false;
+            });
+        });
+
+        continueToShake.addEventListener("click", () => {
+            if (!selectedMood) return;
+            phase = "ready";
+            setCylinderEnabled(true);
+            showStep(2);
+        });
+
+        backToMood.addEventListener("click", () => {
+            if (phase === "shaking") return;
+            phase = "mood";
+            setCylinderEnabled(false);
+            drawnNumber = null;
+            numberStick.classList.remove("is-visible");
+            document.getElementById("stickNumber").textContent = "";
+            document.getElementById("drawerNumber").textContent = "";
+            continueToDrawer.hidden = true;
+            continueToDrawer.disabled = true;
+            drawButton.textContent = "搖動求籤";
+            drawButton.disabled = false;
+            shakeStatus.textContent = "點擊籤筒或按下按鈕，抽出你的數字籤。";
+            cabinetTitle.textContent = "請按下同號抽屜取籤";
+            showStep(1);
+        });
+
+        function drawFortune() {
+            if (!selectedMood || currentStep !== 2 || !["ready", "number"].includes(phase)) return;
+
+            drawButton.disabled = true;
+            drawButton.textContent = "正在搖籤…";
+            backToMood.disabled = true;
+            setCylinderEnabled(false);
+            continueToDrawer.hidden = true;
+            continueToDrawer.disabled = true;
+            numberStick.classList.remove("is-visible");
+            cylinder.classList.remove("is-shaking");
+            void cylinder.offsetWidth;
+            cylinder.classList.add("is-shaking");
+            phase = "shaking";
+
+            setTimeout(() => {
+                drawnNumber = Math.floor(Math.random() * 5) + 1;
+                const formattedNumber = String(drawnNumber).padStart(2, "0");
+                document.getElementById("stickNumber").textContent = formattedNumber;
+                document.getElementById("drawerNumber").textContent = formattedNumber;
+                document.getElementById("drawerInstruction").textContent =
+                    `抽出的是第 ${drawnNumber} 號籤，請在籤櫃按下同號抽屜。`;
+                cylinder.classList.remove("is-shaking");
+                numberStick.classList.add("is-visible");
+                phase = "number";
+                setCylinderEnabled(true);
+                backToMood.disabled = false;
+                drawButton.textContent = "重新搖籤";
+                drawButton.disabled = false;
+                continueToDrawer.hidden = false;
+                continueToDrawer.disabled = false;
+                shakeStatus.textContent = `你抽到了第 ${drawnNumber} 號籤，接著前往籤櫃取籤。`;
+            }, 1250);
+        }
+
+        continueToDrawer.addEventListener("click", () => {
+            if (phase !== "number" || drawnNumber === null) return;
+            cabinetTitle.textContent = `請按下第 ${drawnNumber} 號抽屜取出籤紙`;
+            drawers.forEach(drawer => {
+                const isDrawnNumber = Number(drawer.dataset.drawer) === drawnNumber;
+                drawer.disabled = !isDrawnNumber;
+                drawer.classList.toggle("is-selected", isDrawnNumber);
+                drawer.setAttribute("aria-label", `第 ${drawer.dataset.drawer} 號抽屜${isDrawnNumber ? "，點擊取籤" : ""}`);
+            });
+            setCylinderEnabled(false);
+            showStep(3);
+        });
+
+        function revealFortune(drawerNumber) {
+            if (phase !== "number" || drawerNumber !== drawnNumber) return;
+            const pool = selectedMood === "good" ? goodRoasts : badPraises;
+            const fortune = pool[drawnNumber - 1];
+            drawers.forEach(drawer => {
+                const isOpenDrawer = Number(drawer.dataset.drawer) === drawerNumber;
+                drawer.classList.toggle("is-open", isOpenDrawer);
+                drawer.disabled = true;
+                if (isOpenDrawer) {
+                    drawer.setAttribute("aria-label", `第 ${drawnNumber} 號抽屜，籤紙已取出`);
+                }
+            });
+            document.getElementById("resultKind").textContent = `第 ${drawnNumber} 號籤・今日運勢`;
+            document.getElementById("resultSeal").textContent =
+                selectedMood === "good" ? "笑" : "暖";
+            document.getElementById("resultText").textContent = fortune[0];
+            document.getElementById("resultAdvice").textContent = fortune[1];
+            phase = "result";
+            drawButton.disabled = true;
+            cabinetTitle.textContent = `第 ${drawnNumber} 號籤紙已取出`;
+            resultCard.setAttribute("aria-hidden", "false");
+            resultCard.classList.add("is-visible");
+        }
+
+        drawers.forEach(drawer => {
+            drawer.addEventListener("click", () => {
+                revealFortune(Number(drawer.dataset.drawer));
+            });
+        });
+
+        backToShake.addEventListener("click", () => {
+            if (phase === "number") {
+                setCylinderEnabled(true);
+                drawButton.disabled = false;
+                showStep(2);
+            }
+        });
+
+        drawButton.addEventListener("click", drawFortune);
+        cylinder.addEventListener("click", drawFortune);
+        cylinder.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                drawFortune();
+            }
+        });
+        document.getElementById("againButton").addEventListener("click", () => {
+            resultCard.classList.remove("is-visible");
+            resultCard.setAttribute("aria-hidden", "true");
+            drawers.forEach(drawer => {
+                drawer.classList.remove("is-open", "is-selected");
+                drawer.disabled = true;
+                drawer.setAttribute("aria-label", `第 ${drawer.dataset.drawer} 號抽屜`);
+            });
+            cabinetTitle.textContent = "請按下同號抽屜取籤";
+            numberStick.classList.remove("is-visible");
+            setCylinderEnabled(false);
+            document.getElementById("stickNumber").textContent = "";
+            document.getElementById("drawerNumber").textContent = "";
+            shakeStatus.textContent = "點擊籤筒或按下按鈕，抽出你的數字籤。";
+            selectedMood = null;
+            drawnNumber = null;
+            phase = "mood";
+            continueToShake.disabled = true;
+            continueToDrawer.hidden = true;
+            continueToDrawer.disabled = true;
+            drawButton.textContent = "搖動求籤";
+            drawButton.disabled = false;
+            backToMood.disabled = false;
+            moodCards.forEach(item => item.setAttribute("aria-checked", "false"));
+            showStep(1);
+        });
+
+        document.getElementById("closeResult").addEventListener("click", () => {
+            resultCard.classList.remove("is-visible");
+            resultCard.setAttribute("aria-hidden", "true");
+            phase = "number";
+            const selectedDrawer = document.querySelector(`.fortune-drawer[data-drawer="${drawnNumber}"]`);
+            selectedDrawer.classList.remove("is-open");
+            selectedDrawer.disabled = false;
+            selectedDrawer.setAttribute("aria-label", `第 ${drawnNumber} 號抽屜，點擊查看籤紙`);
+            cabinetTitle.textContent = `按下第 ${drawnNumber} 號抽屜查看籤紙`;
+            setCylinderEnabled(false);
+            drawButton.disabled = false;
+        });
+
+        showStep(1);
+    </script>
+</body>
+</html>

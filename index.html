@@ -4,158 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#172c31">
-    <title>心境御籤</title>
+    <title>心境生活所｜今天想玩什麼？</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="shrine">
+    <main class="shrine portal-shell">
         <header class="topbar">
             <div class="crest" aria-hidden="true">
                 <span></span><span></span>
             </div>
             <div class="brand">
-                <p>心境御籤</p>
-                <small>今日心運籤</small>
+                <p>心境生活所</p>
+                <small>給日常一點靈感</small>
             </div>
             <time id="dateText"></time>
         </header>
 
-        <section class="fortune-stage" aria-live="polite">
-            <div class="choice-area" id="choiceArea">
-                <p class="chapter">第一章　心</p>
-                <h1>此刻的心境。</h1>
-                <p class="instruction">請選擇此刻的心情。</p>
-
-                <div class="mood-options" role="radiogroup" aria-label="選擇心情">
-                    <button class="mood-card" type="button" role="radio" aria-checked="false" data-mood="good">
-                        <span class="moon" aria-hidden="true"></span>
-                        <span class="mood-label">心情很好</span>
-                        <span class="mood-sub">晴朗心境</span>
-                    </button>
-                    <button class="mood-card" type="button" role="radio" aria-checked="false" data-mood="bad">
-                        <span class="cloud" aria-hidden="true"></span>
-                        <span class="mood-label">心情不好</span>
-                        <span class="mood-sub">陰霾心境</span>
-                    </button>
-                </div>
+        <section class="home-main">
+            <div class="home-intro">
+                <p class="chapter">日常選擇指南</p>
+                <h1>今天，想要一點什麼？</h1>
+                <p class="home-description">選一個入口，讓下一個小小決定交給靈感。</p>
             </div>
 
-            <div class="omikuji-area">
-                <div class="torii" aria-hidden="true">
-                    <span class="torii-top"></span>
-                    <span class="torii-beam"></span>
-                    <span class="torii-left"></span>
-                    <span class="torii-right"></span>
-                </div>
+            <nav class="entry-grid" aria-label="選擇功能">
+                <a class="entry-card entry-fortune" href="fortune.html">
+                    <span class="entry-topline"><span>01</span><span class="entry-tag">立即體驗</span></span>
+                    <span class="entry-icon" aria-hidden="true">籤</span>
+                    <span class="entry-title">運勢抽籤</span>
+                    <span class="entry-description">選擇此刻的心情，搖出今日專屬的一支籤。</span>
+                    <span class="entry-action">開始求籤 <span aria-hidden="true">↗</span></span>
+                </a>
 
-                <div class="fortune-cylinder" id="fortuneCylinder">
-                    <div class="cylinder-cap">
-                        <span class="character">結</span>
-                    </div>
-                    <div class="sticks" aria-hidden="true">
-                        <i></i><i></i><i></i><i></i><i></i><i></i>
-                    </div>
-                    <div class="cylinder-body">
-                        <span>御神籤</span>
-                    </div>
-                    <div class="cylinder-base"></div>
-                </div>
+                <a class="entry-card entry-food" href="food-picker.html">
+                    <span class="entry-topline"><span>02</span><span class="entry-tag">即將推出</span></span>
+                    <span class="entry-icon" aria-hidden="true">食</span>
+                    <span class="entry-title">大學生美食選擇器</span>
+                    <span class="entry-description">選擇困難先放一邊，下一餐吃什麼交給我們。</span>
+                    <span class="entry-action">前往美食選擇器 <span aria-hidden="true">↗</span></span>
+                </a>
 
-                <button class="draw-button" id="drawButton" type="button" disabled>
-                    搖動求籤
-                </button>
-            </div>
-
-            <article class="omikuji-paper" id="resultCard" aria-hidden="true">
-                <button class="close-result" id="closeResult" type="button" aria-label="回到選擇畫面">×</button>
-                <div class="paper-hole" aria-hidden="true"></div>
-                <p class="paper-kicker" id="resultKind">御神籤</p>
-                <div class="paper-seal" id="resultSeal">吉</div>
-                <div class="paper-rule"></div>
-                <blockquote id="resultText"></blockquote>
-                <p class="paper-advice" id="resultAdvice"></p>
-                <button class="again-button" id="againButton" type="button">再抽一次</button>
-            </article>
+                <a class="entry-card entry-holiday" href="holiday-picker.html">
+                    <span class="entry-topline"><span>03</span><span class="entry-tag">即將推出</span></span>
+                    <span class="entry-icon" aria-hidden="true">遊</span>
+                    <span class="entry-title">放假無聊選擇器</span>
+                    <span class="entry-description">放假不知道做什麼？來找一點剛剛好的樂子。</span>
+                    <span class="entry-action">前往無聊選擇器 <span aria-hidden="true">↗</span></span>
+                </a>
+            </nav>
         </section>
 
         <footer>
-            <span>心境所指，皆由心定。</span>
+            <span>讓每個選擇，都多一點好心情。</span>
             <span class="footer-mark">願</span>
         </footer>
     </main>
-
     <script>
-        const goodRoasts = [
-            ["你今天好到連影子都跟著你趾高氣揚。", "別得意忘形，真正的考驗才剛開始。"],
-            ["你這麼有自信，連鏡子都忍不住多看兩眼。", "有餘裕就多幫助身邊的人，運氣會更穩。"],
-            ["今天的你閃閃發光，只是亮得有點刺眼。", "別浪費這股力量，選一件真正想完成的事。"],
-            ["連手機通知今天都乖乖排隊等你回覆。", "順勢而為可以，但別忘記保持分寸。"],
-            ["你今天的興奮程度，需要有人踩煞車。", "帶著笑意謹慎前進，好運自然會站在你這邊。"]
-        ];
-
-        const badPraises = [
-            ["你一路走到今天已經很不容易，每一步都沒有白費。", "現在允許自己休息，回復也是向前的準備。"],
-            ["再小的進步也是確實的前進。", "別責怪自己，今天好好過一個平靜的日子。"],
-            ["陰霾遮住的心，終有陽光照進來的一天。", "現在不必逞強，溫柔地照顧自己吧。"],
-            ["你比自己想像得堅強，也比自己以為的溫柔。", "今天的困難終會化作明日的力量。"],
-            ["看似失去的地方，仍有新的芽正在萌生。", "深呼吸，剩下的事情可以慢慢來。"]
-        ];
-
-        const moodCards = document.querySelectorAll(".mood-card");
-        const drawButton = document.getElementById("drawButton");
-        const cylinder = document.getElementById("fortuneCylinder");
-        const resultCard = document.getElementById("resultCard");
-        let selectedMood = null;
-
         document.getElementById("dateText").textContent =
             new Intl.DateTimeFormat("zh-TW", { year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-
-        moodCards.forEach(card => {
-            card.addEventListener("click", () => {
-                selectedMood = card.dataset.mood;
-                moodCards.forEach(item => item.setAttribute("aria-checked", "false"));
-                card.setAttribute("aria-checked", "true");
-                drawButton.disabled = false;
-            });
-        });
-
-        function drawFortune() {
-            if (!selectedMood) return;
-            drawButton.disabled = true;
-            resultCard.classList.remove("is-visible");
-            cylinder.classList.remove("is-shaking");
-            void cylinder.offsetWidth;
-            cylinder.classList.add("is-shaking");
-
-            setTimeout(() => {
-                const pool = selectedMood === "good" ? goodRoasts : badPraises;
-                const fortune = pool[Math.floor(Math.random() * pool.length)];
-                document.getElementById("resultKind").textContent =
-                    selectedMood === "good" ? "趣味破口籤" : "療癒溫暖籤";
-                document.getElementById("resultSeal").textContent =
-                    selectedMood === "good" ? "笑" : "暖";
-                document.getElementById("resultText").textContent = fortune[0];
-                document.getElementById("resultAdvice").textContent = fortune[1];
-                cylinder.classList.remove("is-shaking");
-                resultCard.classList.add("is-visible");
-                resultCard.setAttribute("aria-hidden", "false");
-                drawButton.disabled = false;
-            }, 1250);
-        }
-
-        drawButton.addEventListener("click", drawFortune);
-        document.getElementById("againButton").addEventListener("click", drawFortune);
-
-        document.getElementById("closeResult").addEventListener("click", () => {
-            resultCard.classList.remove("is-visible");
-            resultCard.setAttribute("aria-hidden", "true");
-            selectedMood = null;
-            moodCards.forEach(item => item.setAttribute("aria-checked", "false"));
-            drawButton.disabled = true;
-        });
     </script>
 </body>
 </html>

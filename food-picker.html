@@ -19,18 +19,92 @@
                 <small>返回功能首頁</small>
             </a>
         </header>
-        <section class="coming-soon">
-            <p class="chapter">第二個入口</p>
-            <span class="coming-soon-mark" aria-hidden="true">食</span>
-            <h1>大學生美食選擇器</h1>
-            <p>這個選擇器正在準備中，之後再來決定今天要吃什麼吧。</p>
-            <span class="coming-soon-label">功能即將推出</span>
-            <a class="step-button primary-step-button" href="index.html">回到首頁</a>
+        <section class="food-picker-main" aria-labelledby="foodPickerTitle">
+            <div class="food-picker-intro">
+                <p class="chapter">今天的美食靈感</p>
+                <h1 id="foodPickerTitle">下一餐，讓轉盤決定。</h1>
+                <p>轉出一道美食，放進盤子裡，開動吧！</p>
+            </div>
+
+            <div class="food-wheel-area">
+                <span class="food-wheel-pointer" aria-hidden="true"></span>
+                <div class="food-wheel" id="foodWheel" role="img" aria-label="美食轉盤，包含拉麵、咖哩、壽司、水餃、漢堡、披薩、便當和沙拉">
+                    <span class="food-wheel-item"><span aria-hidden="true">🍜</span><span>拉麵</span></span>
+                    <span class="food-wheel-item"><span aria-hidden="true">🍛</span><span>咖哩</span></span>
+                    <span class="food-wheel-item"><span aria-hidden="true">🍣</span><span>壽司</span></span>
+                    <span class="food-wheel-item"><span aria-hidden="true">🥟</span><span>水餃</span></span>
+                    <span class="food-wheel-item"><span aria-hidden="true">🍔</span><span>漢堡</span></span>
+                    <span class="food-wheel-item"><span aria-hidden="true">🍕</span><span>披薩</span></span>
+                    <span class="food-wheel-item"><span aria-hidden="true">🍱</span><span>便當</span></span>
+                    <span class="food-wheel-item"><span aria-hidden="true">🥗</span><span>沙拉</span></span>
+                    <span class="food-wheel-center" aria-hidden="true">食</span>
+                </div>
+            </div>
+
+            <div class="food-serving-area">
+                <div class="food-plate" id="foodPlate" role="img" aria-label="空盤子">
+                    <span class="food-plate-empty" id="plateEmpty">等一道美食<br>上桌</span>
+                    <span class="food-plate-result" id="plateResult" hidden></span>
+                </div>
+                <p class="food-result-status" id="foodResultStatus" aria-live="polite">按下按鈕，看看今天吃什麼。</p>
+            </div>
+
+            <button class="step-button primary-step-button food-spin-button" id="spinFoodButton" type="button">開始轉盤</button>
+            <a class="food-home-link" href="index.html">回到功能首頁</a>
         </section>
         <footer>
             <span>讓每個選擇，都多一點好心情。</span>
             <span class="footer-mark">願</span>
         </footer>
     </main>
+    <script>
+        const foods = [
+            { name: "拉麵", emoji: "🍜" },
+            { name: "咖哩", emoji: "🍛" },
+            { name: "壽司", emoji: "🍣" },
+            { name: "水餃", emoji: "🥟" },
+            { name: "漢堡", emoji: "🍔" },
+            { name: "披薩", emoji: "🍕" },
+            { name: "便當", emoji: "🍱" },
+            { name: "沙拉", emoji: "🥗" }
+        ];
+        const foodWheel = document.getElementById("foodWheel");
+        const spinFoodButton = document.getElementById("spinFoodButton");
+        const foodResultStatus = document.getElementById("foodResultStatus");
+        const foodPlate = document.getElementById("foodPlate");
+        const plateEmpty = document.getElementById("plateEmpty");
+        const plateResult = document.getElementById("plateResult");
+        let currentRotation = 0;
+        let pendingFood = null;
+
+        spinFoodButton.addEventListener("click", () => {
+            const selectedIndex = Math.floor(Math.random() * foods.length);
+            pendingFood = foods[selectedIndex];
+
+            const desiredRotation = (360 - (selectedIndex * 45 + 22.5) + 360) % 360;
+            const currentOrientation = ((currentRotation % 360) + 360) % 360;
+            currentRotation += 360 * 5 + ((desiredRotation - currentOrientation + 360) % 360);
+            foodWheel.style.transform = `rotate(${currentRotation}deg)`;
+
+            spinFoodButton.disabled = true;
+            foodWheel.setAttribute("aria-busy", "true");
+            foodResultStatus.textContent = "轉盤轉動中，準備上菜……";
+        });
+
+        foodWheel.addEventListener("transitionend", event => {
+            if (event.propertyName !== "transform" || !pendingFood) {
+                return;
+            }
+
+            plateEmpty.hidden = true;
+            plateResult.textContent = `${pendingFood.emoji} ${pendingFood.name}`;
+            plateResult.hidden = false;
+            foodPlate.setAttribute("aria-label", `盤子上放著${pendingFood.name}`);
+            foodResultStatus.textContent = `今天就吃 ${pendingFood.name} 吧！`;
+            spinFoodButton.disabled = false;
+            foodWheel.removeAttribute("aria-busy");
+            pendingFood = null;
+        });
+    </script>
 </body>
 </html>

@@ -159,6 +159,7 @@ body::after {
 .mood-card {
     height: 162px;
     border: 1px solid rgba(32, 43, 43, 0.18);
+    border-radius: 20px;
     background: rgba(246, 242, 229, 0.58);
     color: var(--ink);
     display: flex;
@@ -1130,6 +1131,7 @@ footer {
     min-height: 320px;
     padding: 22px 24px 24px;
     border: 1px solid rgba(32, 43, 43, 0.18);
+    border-radius: 20px;
     background: rgba(229, 219, 187, 0.66);
     color: var(--ink);
     display: flex;

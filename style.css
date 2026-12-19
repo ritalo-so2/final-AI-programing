@@ -3,11 +3,11 @@
 }
 
 :root {
-    --ink: #202b2b;
+    --ink: #05022e;
     --indigo: #172c31;
-    --red: #a33a32;
-    --paper: #ece5d3;
-    --paper-light: #f6f0df;
+    --red: #710d0d;
+    --paper: #f78484;
+    --paper-light: #f78484;
     --gold: #9c8458;
 }
 
@@ -21,8 +21,7 @@ body {
     color: var(--ink);
     font-family: "Noto Sans TC", sans-serif;
     background:
-        linear-gradient(90deg, transparent 49.8%, rgba(39, 58, 56, 0.035) 50%, transparent 50.2%) 0 0 / 9px 9px,
-        linear-gradient(rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0)),
+        radial-gradient(ellipse at center, rgb(248, 189, 100) 0 40%, transparent 100%),
         #e8eb3a;
 }
 
@@ -1131,8 +1130,7 @@ footer {
     min-height: 320px;
     padding: 22px 24px 24px;
     border: 1px solid rgba(32, 43, 43, 0.18);
-    border-radius: 20px;
-    background: rgba(229, 219, 187, 0.66);
+    background: rgba(246, 242, 229, 0.66);
     color: var(--ink);
     display: flex;
     flex-direction: column;
@@ -1394,91 +1392,90 @@ footer {
         padding: 40px 10px;
     }
 }
-
 .food-picker-main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 26px 0 34px;
-    text-align: center;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   padding: 26px 0 34px;
+   text-align: center;
 }
 
 .food-picker-intro h1 {
-    margin: 0;
-    font-family: "Noto Serif TC", serif;
-    font-size: clamp(30px, 4vw, 46px);
-    letter-spacing: 0.08em;
+   margin: 0;
+   font-family: "Noto Serif TC", serif;
+   font-size: clamp(30px, 4vw, 46px);
+   letter-spacing: 0.08em;
 }
 
-.food-picker-intro > p:last-child {
-    margin: 10px 0 0;
-    color: #75796f;
-    font-size: 13px;
-    letter-spacing: 0.08em;
+food-picker-intro > p:last-child {
+   margin: 10px 0 0;
+   color: #75796f;
+   font-size: 13px;
+   letter-spacing: 0.08em;
 }
 
 .food-wheel-area {
-    width: clamp(280px, 38vw, 390px);
-    aspect-ratio: 1;
-    margin-top: 26px;
-    position: relative;
+   width: clamp(280px, 38vw, 390px);
+   aspect-ratio: 1;
+   margin-top: 26px;
+   position: relative;
 }
 
 .food-wheel-pointer {
-    position: absolute;
-    z-index: 3;
-    top: -5px;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-left: 17px solid transparent;
-    border-right: 17px solid transparent;
-    border-top: 27px solid var(--red);
-    transform: translateX(-50%);
-    filter: drop-shadow(0 2px 2px rgba(32, 43, 43, 0.25));
+   position: absolute;
+   z-index: 3;
+   top: -5px;
+   left: 50%;
+   width: 0;
+   height: 0;
+   border-left: 17px solid transparent;
+   border-right: 17px solid transparent;
+   border-top: 27px solid var(--red);
+   transform: translateX(-50%);
+   filter: drop-shadow(0 2px 2px rgba(32, 43, 43, 0.25));
 }
 
 .food-wheel {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    overflow: hidden;
-    border: 9px solid #806c4e;
-    border-radius: 50%;
-    background:
-        repeating-conic-gradient(from -1deg, transparent 0deg 44deg, rgba(255, 255, 255, 0.85) 44deg 45deg),
-        conic-gradient(
-            #ead5a9 0deg 45deg,
-            #cbd6b8 45deg 90deg,
-            #ead5a9 90deg 135deg,
-            #cbd6b8 135deg 180deg,
-            #ead5a9 180deg 225deg,
-            #cbd6b8 225deg 270deg,
-            #ead5a9 270deg 315deg,
-            #cbd6b8 315deg 360deg
-        );
-    box-shadow: 0 14px 28px rgba(45, 42, 31, 0.2), inset 0 0 0 3px rgba(255, 255, 255, 0.55);
-    transition: transform 5s cubic-bezier(0.12, 0.72, 0.12, 1);
+   width: 100%;
+   height: 100%;
+   position: relative;
+   overflow: hidden;
+   border: 9px solid #806c4e;
+   border-radius: 50%;
+   background:
+       repeating-conic-gradient(from -1deg, transparent 0deg 44deg, rgba(255, 255, 255, 0.85) 44deg 45deg),
+       conic-gradient(
+           #ead5a9 0deg 45deg,
+           #cbd6b8 45deg 90deg,
+           #ead5a9 90deg 135deg,
+           #cbd6b8 135deg 180deg,
+           #ead5a9 180deg 225deg,
+           #cbd6b8 225deg 270deg,
+           #ead5a9 270deg 315deg,
+           #cbd6b8 315deg 360deg
+       );
+   box-shadow: 0 14px 28px rgba(45, 42, 31, 0.2), inset 0 0 0 3px rgba(255, 255, 255, 0.55);
+   transition: transform 5s cubic-bezier(0.12, 0.72, 0.12, 1);
 }
 
 .food-wheel-item {
-    width: 66px;
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1px;
-    color: #39433a;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.35;
-    transform: translate(-50%, -50%);
+   width: 66px;
+   position: absolute;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 1px;
+   color: #39433a;
+   font-size: 11px;
+   font-weight: 600;
+   line-height: 1.35;
+   transform: translate(-50%, -50%);
 }
 
 .food-wheel-item > span:first-child {
-    font-size: 25px;
-    line-height: 1.2;
+   font-size: 25px;
+   line-height: 1.2;
 }
 
 .food-wheel-item:nth-child(1) { top: 17%; left: 62%; }
@@ -1489,74 +1486,174 @@ footer {
 .food-wheel-item:nth-child(6) { top: 70%; left: 18%; }
 .food-wheel-item:nth-child(7) { top: 35%; left: 18%; }
 .food-wheel-item:nth-child(8) { top: 18%; left: 37%; }
-
 .food-wheel-center {
-    width: 58px;
-    height: 58px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    border: 3px solid #806c4e;
-    border-radius: 50%;
-    background: var(--paper-light);
-    color: var(--red);
-    display: grid;
-    place-items: center;
-    font-family: "Noto Serif TC", serif;
-    font-size: 24px;
-    font-weight: 900;
-    transform: translate(-50%, -50%);
-    box-shadow: 0 2px 8px rgba(32, 43, 43, 0.18);
+   width: 58px;
+   height: 58px;
+   position: absolute;
+   top: 50%;
+   left: 50%;
+   border: 3px solid #806c4e;
+   border-radius: 50%;
+   background: var(--paper-light);
+   color: var(--red);
+   display: grid;
+   place-items: center;
+   font-family: "Noto Serif TC", serif;
+   font-size: 24px;
+   font-weight: 900;
+   transform: translate(-50%, -50%);
+   box-shadow: 0 2px 8px rgba(32, 43, 43, 0.18);
 }
 
 .food-serving-area {
-    margin-top: 18px;
+   margin-top: 18px;
 }
 
 .food-plate {
-    width: 220px;
-    height: 116px;
-    margin: 0 auto;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, #f8f3e5 0 48%, #e0d4b8 49% 56%, #f8f3e5 57% 64%, #b4a07d 65% 67%, transparent 68%);
-    display: grid;
-    place-items: center;
+   width: 220px;
+   height: 116px;
+   margin: 0 auto;
+   border-radius: 50%;
+   background: radial-gradient(ellipse, #f8f3e5 0 48%, #e0d4b8 49% 56%, #f8f3e5 57% 64%, #b4a07d 65% 67%, transparent 68%);
+      place-items: center;
 }
 
 .food-plate-empty {
-    color: #85887d;
-    font-family: "Noto Serif TC", serif;
-    font-size: 12px;
-    line-height: 1.6;
-    letter-spacing: 0.08em;
+   color: #85887d;
+   font-family: "Noto Serif TC", serif;
+   position: relative;
+   top: 30px;
+   font-size: 12px;
+   line-height: 1.6;
+   letter-spacing: 0.08em;
 }
 
 .food-plate-result {
-    color: var(--ink);
-    font-family: "Noto Serif TC", serif;
-    font-size: 20px;
-    font-weight: 700;
+   color: #d45d02;
+   position: relative;
+   top: 40px;
+   font-family: "Noto Serif TC", serif;
+   font-size: 25px;
+   font-weight: 500;
 }
 
 .food-result-status {
-    min-height: 22px;
-    margin: 0;
-    color: #75796f;
-    font-size: 12px;
-    letter-spacing: 0.06em;
+   min-height: 22px;
+   margin: 0;
+   color: #a10505;
+   font-size: 12px;
+   letter-spacing: 0.06em;
 }
 
 .food-spin-button {
-    min-width: 170px;
-    margin-top: 15px;
+   min-width: 170px;
+   margin-top: 15px;
 }
 
 .food-spin-button:disabled {
-    cursor: wait;
+   cursor: wait;
 }
 
 .food-home-link {
-    margin-top: 13px;
+   margin-top: 13px;
+   color: #77796f;
+   font-family: "Noto Serif TC", serif;
+   font-size: 11px;
+   letter-spacing: 0.08em;
+   text-decoration: none;
+}
+
+.food-home-link:hover {
+   color: var(--red);
+}
+
+@media (max-width: 520px) {
+   .food-picker-main {
+       padding: 24px 0 30px;
+   }
+   .food-picker-intro h1 {
+       font-size: 27px;
+   }
+   .food-wheel-area {
+       width: min(78vw, 330px);
+       margin-top: 22px;
+   }
+   .food-wheel-item {
+       width: 56px;
+       font-size: 10px;
+   }
+   .food-wheel-item > span:first-child {
+       font-size: 22px;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .food-wheel {
+       transition-duration: 0.01ms;
+   }
+}
+
+.holiday-picker-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 0;
+    text-align: center;
+}
+
+.holiday-picker-intro h1 {
+    margin: 0;
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: 0.08em;
+}
+
+.holiday-picker-intro > p:last-child {
+    margin: 12px 0 0;
+    color: #75796f;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+}
+
+.holiday-result-card {
+    width: min(440px, 100%);
+    min-height: 190px;
+    margin-top: 32px;
+    padding: 28px 24px;
+    border: 1px solid rgba(78, 111, 124, 0.35);
+    background: rgba(246, 242, 229, 0.72);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 8px 24px rgba(45, 42, 31, 0.06);
+}
+
+.holiday-result-icon {
+    color: #4e6f7c;
+    font-size: 38px;
+    line-height: 1;
+}
+
+.holiday-result {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: 0.06em;
+}
+
+.holiday-pick-button {
+    min-width: 180px;
+    margin-top: 24px;
+}
+
+.holiday-home-link {
+    margin-top: 16px;
     color: #77796f;
     font-family: "Noto Serif TC", serif;
     font-size: 11px;
@@ -1564,36 +1661,21 @@ footer {
     text-decoration: none;
 }
 
-.food-home-link:hover {
+.holiday-home-link:hover {
     color: var(--red);
 }
 
 @media (max-width: 520px) {
-    .food-picker-main {
-        padding: 24px 0 30px;
+    .holiday-picker-main {
+        padding: 36px 0;
     }
 
-    .food-picker-intro h1 {
-        font-size: 27px;
+    .holiday-picker-intro h1 {
+        font-size: 29px;
     }
 
-    .food-wheel-area {
-        width: min(78vw, 330px);
-        margin-top: 22px;
+    .holiday-result-card {
+        min-height: 160px;
+        margin-top: 26px;
+        padding: 24px 18px;
     }
-
-    .food-wheel-item {
-        width: 56px;
-        font-size: 10px;
-    }
-
-    .food-wheel-item > span:first-child {
-        font-size: 22px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .food-wheel {
-        transition-duration: 0.01ms;
-    }
-}

@@ -19,18 +19,46 @@
                 <small>返回功能首頁</small>
             </a>
         </header>
-        <section class="coming-soon">
-            <p class="chapter">第三個入口</p>
-            <span class="coming-soon-mark" aria-hidden="true">遊</span>
-            <h1>放假無聊選擇器</h1>
-            <p>這個選擇器正在準備中，之後再來找點有趣的事做吧。</p>
-            <span class="coming-soon-label">功能即將推出</span>
-            <a class="step-button primary-step-button" href="index.html">回到首頁</a>
+        <section class="holiday-picker-main" aria-labelledby="holidayPickerTitle">
+            <div class="holiday-picker-intro">
+                <p class="chapter">今天的假日靈感</p>
+                <h1 id="holidayPickerTitle">放假不知道做什麼？</h1>
+                <p>按下按鈕，抽一個剛剛好的活動。</p>
+            </div>
+
+            <div class="holiday-result-card" id="holidayResultCard" role="status" aria-live="polite" aria-atomic="true">
+                <span class="holiday-result-icon" id="holidayResultIcon" aria-hidden="true">☀</span>
+                <p class="holiday-result" id="holidayResult">今天想做點什麼？</p>
+            </div>
+
+            <button class="step-button primary-step-button holiday-pick-button" id="pickHolidayButton" type="button">幫我決定</button>
+            <a class="holiday-home-link" href="index.html">回到功能首頁</a>
         </section>
         <footer>
             <span>讓每個選擇，都多一點好心情。</span>
             <span class="footer-mark">願</span>
         </footer>
     </main>
+    <script>
+        const holidayActivities = [
+            { name: "去圖書館閱讀", emoji: "📚" },
+            { name: "讀 AI 程式設計", emoji: "💻" },
+            { name: "讀資訊概論", emoji: "📝" },
+            { name: "看電影", emoji: "🎬" },
+            { name: "待在家追劇", emoji: "📺" },
+            { name: "去公園散步", emoji: "🌳" },
+            { name: "回家看看爸媽", emoji: "🏠" },
+            { name: "去一家美食餐廳吃飯", emoji: "🍽️" }
+        ];
+        const pickHolidayButton = document.getElementById("pickHolidayButton");
+        const holidayResultIcon = document.getElementById("holidayResultIcon");
+        const holidayResult = document.getElementById("holidayResult");
+
+        pickHolidayButton.addEventListener("click", () => {
+            const selectedActivity = holidayActivities[Math.floor(Math.random() * holidayActivities.length)];
+            holidayResultIcon.textContent = selectedActivity.emoji;
+            holidayResult.textContent = selectedActivity.name;
+        });
+    </script>
 </body>
 </html>

@@ -1484,7 +1484,7 @@ food-picker-intro > p:last-child {
 .food-wheel-item:nth-child(3) { top: 65%; left: 85%; }
 .food-wheel-item:nth-child(4) { top: 82%; left: 63%; }
 .food-wheel-item:nth-child(5) { top: 82%; left: 37%; }
-.food-wheel-item:nth-child(6) { top: 70%; left: 18%; }
+.food-wheel-item:nth-child(6) { top: 60%; left: 18%; }
 .food-wheel-item:nth-child(7) { top: 35%; left: 18%; }
 .food-wheel-item:nth-child(8) { top: 18%; left: 37%; }
 .food-wheel-center {

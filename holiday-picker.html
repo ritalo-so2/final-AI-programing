@@ -40,29 +40,29 @@
         </footer>
     </main>
     <script>
-        const holidayActivities = [
-            { name: "去圖書館閱讀", emoji: "📚" },
-            { name: "讀 AI 程式設計", emoji: "💻" },
-            { name: "讀資訊概論", emoji: "📝" },
-            { name: "看一場電影", emoji: "🎬" },
-            { name: "待在家追劇", emoji: "📺" },
-            { name: "去公園散步", emoji: "🌳" },
-            { name: "回家看看爸媽", emoji: "🏠" },
-            { name: "去一家美食餐廳吃飯", emoji: "🍽️" },
-            { name: "來場高效小睡", emoji: "😴" },
-            { name: "聽首喜歡的歌盡情唱跳", emoji: "🎵" },
-            { name: "整理房間", emoji: "🧹" },
-            { name: "自己下廚做頓好吃的", emoji: "🍳" },
-        ];
-        const pickHolidayButton = document.getElementById("pickHolidayButton");
-        const holidayResultIcon = document.getElementById("holidayResultIcon");
-        const holidayResult = document.getElementById("holidayResult");
+        const holidayActivities = [ // 建立假日活動清單，供按鈕隨機抽選。
+            { name: "去圖書館閱讀", emoji: "📚" }, // 設定圖書館閱讀活動及其圖示。
+            { name: "讀 AI 程式設計", emoji: "💻" }, // 設定 AI 程式設計活動及其圖示。
+            { name: "讀資訊概論", emoji: "📝" }, // 設定資訊概論閱讀活動及其圖示。
+            { name: "看一場電影", emoji: "🎬" }, // 設定看電影活動及其圖示。
+            { name: "待在家追劇", emoji: "📺" }, // 設定在家追劇活動及其圖示。
+            { name: "去公園散步", emoji: "🌳" }, // 設定公園散步活動及其圖示。
+            { name: "回家看看爸媽", emoji: "🏠" }, // 設定回家探望家人的活動及其圖示。
+            { name: "去一家美食餐廳吃飯", emoji: "🍽️" }, // 設定到餐廳用餐活動及其圖示。
+            { name: "來場高效小睡", emoji: "😴" }, // 設定小睡休息活動及其圖示。
+            { name: "聽首喜歡的歌盡情唱跳", emoji: "🎵" }, // 設定聽音樂活動及其圖示。
+            { name: "整理房間", emoji: "🧹" }, // 設定整理房間活動及其圖示。
+            { name: "自己下廚做頓好吃的", emoji: "🍳" }, // 設定自己下廚活動及其圖示。
+        ]; // 結束假日活動清單。
+        const pickHolidayButton = document.getElementById("pickHolidayButton"); // 取得隨機決定活動的按鈕。
+        const holidayResultIcon = document.getElementById("holidayResultIcon"); // 取得顯示活動圖示的元素。
+        const holidayResult = document.getElementById("holidayResult"); // 取得顯示活動名稱的元素。
 
-        pickHolidayButton.addEventListener("click", () => {
-            const selectedActivity = holidayActivities[Math.floor(Math.random() * holidayActivities.length)];
-            holidayResultIcon.textContent = selectedActivity.emoji;
-            holidayResult.textContent = selectedActivity.name;
-        });
+        pickHolidayButton.addEventListener("click", () => { // 使用者點擊按鈕時抽選一項假日活動。
+            const selectedActivity = holidayActivities[Math.floor(Math.random() * holidayActivities.length)]; // 從活動清單隨機選出一項。
+            holidayResultIcon.textContent = selectedActivity.emoji; // 顯示所選活動對應的圖示。
+            holidayResult.textContent = selectedActivity.name; // 顯示所選活動的名稱。
+        }); // 結束隨機抽選按鈕的點擊事件。
     </script>
 </body>
 </html>

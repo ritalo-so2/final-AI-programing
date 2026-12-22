@@ -141,244 +141,244 @@
     </main>
 
     <script>
-        const goodRoasts = [
-            ["報告都寫完了嗎？你就樂！", "別得意忘形，真正的考驗才剛開始。"],
-            ["你怎麼這麼有自信，期末考都讀完了？", "沒讀完就去讀書，讀完也去複習。"],
-            ["今天的你閃閃發光，好運滿滿。", "真希望我也可以每天都像你一樣。"],
-            ["美好的一天就從好心情開始。", "請努力保持，繼續加油。"],
-            ["恭喜你今天的心情如此美麗，就如同你本人一樣。", "帶著笑意前進，好運自然會站在你這邊。"],
-            ["自己沉浸在歡樂開心的情緒中，也不要忘了感染身邊的人喔。", "傳達出的歡樂與正能量有天也會再回到你身邊。"],
-            ["真替你開心，能夠選擇情很好的選項，祝福你的心情永遠都像今天一樣美好喔。", "生活的開心快樂比甚麼都來的重要。"],
-            ["今天心情那麼好，是確定你所有科目都能通過嗎", "有沒有可能明年還要重修勒。"],
-        ];
+        const goodRoasts = [ // 儲存心情好的籤文，每筆包含籤詩與建議。
+            ["報告都寫完了嗎？你就樂！", "別得意忘形，真正的考驗才剛開始。"], // 設定第 1 支心情好籤文。
+            ["你怎麼這麼有自信，期末考都讀完了？", "沒讀完就去讀書，讀完也去複習。"], // 設定第 2 支心情好籤文。
+            ["今天的你閃閃發光，好運滿滿。", "真希望我也可以每天都像你一樣。"], // 設定第 3 支心情好籤文。
+            ["美好的一天就從好心情開始。", "請努力保持，繼續加油。"], // 設定第 4 支心情好籤文。
+            ["恭喜你今天的心情如此美麗，就如同你本人一樣。", "帶著笑意前進，好運自然會站在你這邊。"], // 設定第 5 支心情好籤文。
+            ["自己沉浸在歡樂開心的情緒中，也不要忘了感染身邊的人喔。", "傳達出的歡樂與正能量有天也會再回到你身邊。"], // 設定第 6 支心情好籤文。
+            ["真替你開心，能夠選擇情很好的選項，祝福你的心情永遠都像今天一樣美好喔。", "生活的開心快樂比甚麼都來的重要。"], // 設定第 7 支心情好籤文。
+            ["今天心情那麼好，是確定你所有科目都能通過嗎", "有沒有可能明年還要重修勒。"], // 設定第 8 支心情好籤文。
+        ]; // 結束心情好籤文清單。
 
-        const badPraises = [
-            ["你一路走到今天已經很不容易，每一步都沒有白費。", "現在允許自己休息，回復也是向前的準備。"],
-            ["再小的進步也是確實的前進。", "別責怪自己，今天好好過一個平靜的日子。"],
-            ["陰霾遮住的心，終有陽光照進來的一天。", "現在不必逞強，溫柔地照顧自己吧。"],
-            ["你比自己想像得堅強，也比自己以為的溫柔。", "今天的困難終會化作明日的力量。"],
-            ["好好努力活著就已經很厲害了。", "別對自己太嚴格，給自己一些寬容。"],
-            ["請相信自己是最棒的，這個世界依然是美好的。", "相信自己，一定做得到。"],
-            ["往前走、向前看，再難的事也會有被解決的一天。", "現在先去吃點自己喜歡吃的東西吧。"],
-            ["看似失去的地方，仍有新的芽正在萌生。", "深呼吸，剩下的事情可以慢慢來。"]
-        ];
+        const badPraises = [ // 儲存心情不好時的鼓勵籤文，每筆包含籤詩與建議。
+            ["你一路走到今天已經很不容易，每一步都沒有白費。", "現在允許自己休息，回復也是向前的準備。"], // 設定第 1 支鼓勵籤文。
+            ["再小的進步也是確實的前進。", "別責怪自己，今天好好過一個平靜的日子。"], // 設定第 2 支鼓勵籤文。
+            ["陰霾遮住的心，終有陽光照進來的一天。", "現在不必逞強，溫柔地照顧自己吧。"], // 設定第 3 支鼓勵籤文。
+            ["你比自己想像得堅強，也比自己以為的溫柔。", "今天的困難終會化作明日的力量。"], // 設定第 4 支鼓勵籤文。
+            ["好好努力活著就已經很厲害了。", "別對自己太嚴格，給自己一些寬容。"], // 設定第 5 支鼓勵籤文。
+            ["請相信自己是最棒的，這個世界依然是美好的。", "相信自己，一定做得到。"], // 設定第 6 支鼓勵籤文。
+            ["往前走、向前看，再難的事也會有被解決的一天。", "現在先去吃點自己喜歡吃的東西吧。"], // 設定第 7 支鼓勵籤文。
+            ["看似失去的地方，仍有新的芽正在萌生。", "深呼吸，剩下的事情可以慢慢來。"] // 設定第 8 支鼓勵籤文。
+        ]; // 結束鼓勵籤文清單。
 
-        const moodCards = document.querySelectorAll(".mood-card");
-        const stepPanels = document.querySelectorAll(".step-panel");
-        const stepMarkers = document.querySelectorAll(".progress-step");
-        const continueToShake = document.getElementById("continueToShake");
-        const backToMood = document.getElementById("backToMood");
-        const continueToDrawer = document.getElementById("continueToDrawer");
-        const backToShake = document.getElementById("backToShake");
-        const drawButton = document.getElementById("drawButton");
-        const cylinder = document.getElementById("fortuneCylinder");
-        const resultCard = document.getElementById("resultCard");
-        const numberStick = document.getElementById("numberStick");
-        const drawers = document.querySelectorAll(".fortune-drawer");
-        const cabinetTitle = document.getElementById("cabinetTitle");
-        const shakeStatus = document.getElementById("shakeStatus");
-        const cabinetInstruction = "請先搖出籤號，再按下相同號碼的抽屜。";
-        let selectedMood = null;
-        let drawnNumber = null;
-        let currentStep = 1;
-        let phase = "mood";
+        const moodCards = document.querySelectorAll(".mood-card"); // 取得所有心情選項按鈕。
+        const stepPanels = document.querySelectorAll(".step-panel"); // 取得求籤流程的各個畫面。
+        const stepMarkers = document.querySelectorAll(".progress-step"); // 取得流程進度標記。
+        const continueToShake = document.getElementById("continueToShake"); // 取得前往搖籤步驟的按鈕。
+        const backToMood = document.getElementById("backToMood"); // 取得返回選心情步驟的按鈕。
+        const continueToDrawer = document.getElementById("continueToDrawer"); // 取得前往籤櫃步驟的按鈕。
+        const backToShake = document.getElementById("backToShake"); // 取得返回搖籤步驟的按鈕。
+        const drawButton = document.getElementById("drawButton"); // 取得搖籤按鈕。
+        const cylinder = document.getElementById("fortuneCylinder"); // 取得可點擊的籤筒。
+        const resultCard = document.getElementById("resultCard"); // 取得顯示籤文結果的卡片。
+        const numberStick = document.getElementById("numberStick"); // 取得顯示抽出籤號的籤枝。
+        const drawers = document.querySelectorAll(".fortune-drawer"); // 取得籤櫃內所有抽屜。
+        const cabinetTitle = document.getElementById("cabinetTitle"); // 取得籤櫃提示文字區。
+        const shakeStatus = document.getElementById("shakeStatus"); // 取得搖籤狀態提示文字區。
+        const cabinetInstruction = "請先搖出籤號，再按下相同號碼的抽屜。"; // 定義籤櫃操作提示內容。
+        let selectedMood = null; // 記錄使用者選擇的心情。
+        let drawnNumber = null; // 記錄目前抽出的籤號。
+        let currentStep = 1; // 記錄求籤流程目前所在步驟。
+        let phase = "mood"; // 記錄目前求籤階段，以限制不適當操作。
 
-        document.getElementById("dateText").textContent =
-            new Intl.DateTimeFormat("zh-TW", { year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+        document.getElementById("dateText").textContent = // 將目前日期寫入頁首日期欄位。
+            new Intl.DateTimeFormat("zh-TW", { year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); // 以繁體中文地區格式產生日期。
 
-        function showStep(step) {
-            currentStep = step;
-            stepPanels.forEach(panel => {
-                panel.hidden = Number(panel.dataset.stepPanel) !== step;
-            });
-            stepMarkers.forEach(marker => {
-                const isCurrent = Number(marker.dataset.stepMarker) === step;
-                marker.classList.toggle("is-current", isCurrent);
-                marker.classList.toggle("is-complete", Number(marker.dataset.stepMarker) < step);
-                if (isCurrent) {
-                    marker.setAttribute("aria-current", "step");
-                } else {
-                    marker.removeAttribute("aria-current");
-                }
-            });
-        }
+        function showStep(step) { // 顯示指定的求籤步驟並更新流程標記。
+            currentStep = step; // 儲存目前步驟，供互動檢查使用。
+            stepPanels.forEach(panel => { // 逐一檢查每個步驟畫面。
+                panel.hidden = Number(panel.dataset.stepPanel) !== step; // 只顯示與指定步驟相符的畫面。
+            }); // 結束步驟畫面顯示更新。
+            stepMarkers.forEach(marker => { // 逐一更新流程進度標記。
+                const isCurrent = Number(marker.dataset.stepMarker) === step; // 判斷此標記是否代表目前步驟。
+                marker.classList.toggle("is-current", isCurrent); // 套用或移除目前步驟的樣式。
+                marker.classList.toggle("is-complete", Number(marker.dataset.stepMarker) < step); // 將先前步驟標示為已完成。
+                if (isCurrent) { // 如果此標記是目前步驟。
+                    marker.setAttribute("aria-current", "step"); // 將目前狀態提供給輔助工具。
+                } else { // 如果此標記不是目前步驟。
+                    marker.removeAttribute("aria-current"); // 移除非目前步驟的目前狀態標記。
+                } // 結束目前步驟標記判斷。
+            }); // 結束流程進度標記更新。
+        } // 結束切換步驟的函式。
 
-        function setCylinderEnabled(enabled) {
-            cylinder.setAttribute("aria-disabled", String(!enabled));
-            cylinder.tabIndex = enabled ? 0 : -1;
-            cylinder.setAttribute("aria-label", enabled ? "點擊搖動籤筒抽籤" : "籤筒目前無法使用");
-        }
+        function setCylinderEnabled(enabled) { // 設定籤筒是否可供操作與鍵盤聚焦。
+            cylinder.setAttribute("aria-disabled", String(!enabled)); // 更新籤筒對輔助工具呈現的可用狀態。
+            cylinder.tabIndex = enabled ? 0 : -1; // 可操作時加入鍵盤焦點順序，否則移出順序。
+            cylinder.setAttribute("aria-label", enabled ? "點擊搖動籤筒抽籤" : "籤筒目前無法使用"); // 更新籤筒的無障礙說明。
+        } // 結束籤筒可用狀態設定函式。
 
-        moodCards.forEach(card => {
-            card.addEventListener("click", () => {
-                if (currentStep !== 1) return;
-                selectedMood = card.dataset.mood;
-                moodCards.forEach(item => item.setAttribute("aria-checked", "false"));
-                card.setAttribute("aria-checked", "true");
-                continueToShake.disabled = false;
-            });
-        });
+        moodCards.forEach(card => { // 為每個心情選項綁定點擊事件。
+            card.addEventListener("click", () => { // 使用者點選心情卡時執行。
+                if (currentStep !== 1) return; // 只有在第一步時允許選擇心情。
+                selectedMood = card.dataset.mood; // 儲存所選心情的識別值。
+                moodCards.forEach(item => item.setAttribute("aria-checked", "false")); // 先將所有心情標記為未選取。
+                card.setAttribute("aria-checked", "true"); // 將目前點選的心情標記為已選取。
+                continueToShake.disabled = false; // 啟用前往搖籤步驟的按鈕。
+            }); // 結束單一心情卡的點擊事件。
+        }); // 結束所有心情卡事件綁定。
 
-        continueToShake.addEventListener("click", () => {
-            if (!selectedMood) return;
-            phase = "ready";
-            setCylinderEnabled(true);
-            showStep(2);
-        });
+        continueToShake.addEventListener("click", () => { // 綁定前往搖籤步驟的按鈕。
+            if (!selectedMood) return; // 沒有選擇心情時不進入下一步。
+            phase = "ready"; // 將流程階段設為可開始搖籤。
+            setCylinderEnabled(true); // 啟用籤筒互動。
+            showStep(2); // 顯示第二步搖籤畫面。
+        }); // 結束前往搖籤按鈕事件。
 
-        backToMood.addEventListener("click", () => {
-            if (phase === "shaking") return;
-            phase = "mood";
-            setCylinderEnabled(false);
-            drawnNumber = null;
-            numberStick.classList.remove("is-visible");
-            document.getElementById("stickNumber").textContent = "";
-            document.getElementById("drawerNumber").textContent = "";
-            continueToDrawer.hidden = true;
-            continueToDrawer.disabled = true;
-            drawButton.textContent = "搖動求籤";
-            drawButton.disabled = false;
-            shakeStatus.textContent = "點擊籤筒或按下按鈕，抽出你的數字籤。";
-            cabinetTitle.textContent = "請按下同號抽屜取籤";
-            showStep(1);
-        });
+        backToMood.addEventListener("click", () => { // 綁定返回選心情步驟的按鈕。
+            if (phase === "shaking") return; // 搖籤動畫進行中時不允許返回。
+            phase = "mood"; // 將流程階段重設為選擇心情。
+            setCylinderEnabled(false); // 暫停籤筒操作。
+            drawnNumber = null; // 清除先前抽出的籤號。
+            numberStick.classList.remove("is-visible"); // 隱藏已抽出的籤枝。
+            document.getElementById("stickNumber").textContent = ""; // 清空籤枝上顯示的籤號。
+            document.getElementById("drawerNumber").textContent = ""; // 清空籤櫃步驟顯示的籤號。
+            continueToDrawer.hidden = true; // 隱藏前往籤櫃的按鈕。
+            continueToDrawer.disabled = true; // 停用前往籤櫃的按鈕。
+            drawButton.textContent = "搖動求籤"; // 還原搖籤按鈕文字。
+            drawButton.disabled = false; // 重新啟用搖籤按鈕。
+            shakeStatus.textContent = "點擊籤筒或按下按鈕，抽出你的數字籤。"; // 還原搖籤操作提示。
+            cabinetTitle.textContent = "請按下同號抽屜取籤"; // 還原籤櫃提示文字。
+            showStep(1); // 返回第一步選擇心情畫面。
+        }); // 結束返回選心情按鈕事件。
 
-        function drawFortune() {
-            if (!selectedMood || currentStep !== 2 || !["ready", "number"].includes(phase)) return;
+        function drawFortune() { // 執行籤筒動畫並隨機抽出籤號。
+            if (!selectedMood || currentStep !== 2 || !["ready", "number"].includes(phase)) return; // 僅在已選心情且位於搖籤步驟時抽籤。
 
-            drawButton.disabled = true;
-            drawButton.textContent = "正在搖籤…";
-            backToMood.disabled = true;
-            setCylinderEnabled(false);
-            continueToDrawer.hidden = true;
-            continueToDrawer.disabled = true;
-            numberStick.classList.remove("is-visible");
-            cylinder.classList.remove("is-shaking");
-            void cylinder.offsetWidth;
-            cylinder.classList.add("is-shaking");
-            phase = "shaking";
+            drawButton.disabled = true; // 抽籤期間停用搖籤按鈕。
+            drawButton.textContent = "正在搖籤…"; // 顯示搖籤中的按鈕文字。
+            backToMood.disabled = true; // 抽籤期間停用返回選心情按鈕。
+            setCylinderEnabled(false); // 抽籤期間停用籤筒互動。
+            continueToDrawer.hidden = true; // 抽籤期間隱藏前往籤櫃按鈕。
+            continueToDrawer.disabled = true; // 抽籤期間停用前往籤櫃按鈕。
+            numberStick.classList.remove("is-visible"); // 隱藏上一次抽出的籤枝。
+            cylinder.classList.remove("is-shaking"); // 清除籤筒先前的搖動動畫狀態。
+            void cylinder.offsetWidth; // 強制瀏覽器重算版面，確保動畫可重新播放。
+            cylinder.classList.add("is-shaking"); // 啟動籤筒搖動動畫。
+            phase = "shaking"; // 將流程階段標記為搖籤中。
 
-            setTimeout(() => {
-                const pool = selectedMood === "good" ? goodRoasts : badPraises;
-                drawnNumber = Math.floor(Math.random() * pool.length) + 1;
-                const formattedNumber = String(drawnNumber).padStart(2, "0");
-                document.getElementById("stickNumber").textContent = formattedNumber;
-                document.getElementById("drawerNumber").textContent = formattedNumber;
-                document.getElementById("drawerInstruction").textContent =
-                    `抽出的是第 ${drawnNumber} 號籤，請在籤櫃按下同號抽屜。`;
-                cylinder.classList.remove("is-shaking");
-                numberStick.classList.add("is-visible");
-                phase = "number";
-                setCylinderEnabled(true);
-                backToMood.disabled = false;
-                drawButton.textContent = "重新搖籤";
-                drawButton.disabled = false;
-                continueToDrawer.hidden = false;
-                continueToDrawer.disabled = false;
-                shakeStatus.textContent = `你抽到了第 ${drawnNumber} 號籤，接著前往籤櫃取籤。`;
-            }, 1250);
-        }
+            setTimeout(() => { // 等待籤筒動畫後再產生籤號。
+                const pool = selectedMood === "good" ? goodRoasts : badPraises; // 依使用者心情選擇對應籤文清單。
+                drawnNumber = Math.floor(Math.random() * pool.length) + 1; // 從籤文數量範圍內隨機抽出一個籤號。
+                const formattedNumber = String(drawnNumber).padStart(2, "0"); // 將籤號補成兩位數字以供顯示。
+                document.getElementById("stickNumber").textContent = formattedNumber; // 在抽出的籤枝上顯示籤號。
+                document.getElementById("drawerNumber").textContent = formattedNumber; // 在籤櫃步驟顯示相同籤號。
+                document.getElementById("drawerInstruction").textContent = // 設定籤櫃步驟的操作說明。
+                    `抽出的是第 ${drawnNumber} 號籤，請在籤櫃按下同號抽屜。`; // 提示使用者按下相同號碼的抽屜。
+                cylinder.classList.remove("is-shaking"); // 移除籤筒搖動動畫狀態。
+                numberStick.classList.add("is-visible"); // 顯示剛抽出的籤枝。
+                phase = "number"; // 將流程階段改為已有籤號可取籤。
+                setCylinderEnabled(true); // 允許使用者重新搖籤。
+                backToMood.disabled = false; // 重新啟用返回選心情按鈕。
+                drawButton.textContent = "重新搖籤"; // 將按鈕文字改為重新搖籤。
+                drawButton.disabled = false; // 重新啟用搖籤按鈕。
+                continueToDrawer.hidden = false; // 顯示前往籤櫃步驟的按鈕。
+                continueToDrawer.disabled = false; // 啟用前往籤櫃步驟的按鈕。
+                shakeStatus.textContent = `你抽到了第 ${drawnNumber} 號籤，接著前往籤櫃取籤。`; // 公告抽出的籤號並提示下一步。
+            }, 1250); // 等待 1.25 秒，配合籤筒搖動動畫。
+        } // 結束搖籤函式。
 
-        continueToDrawer.addEventListener("click", () => {
-            if (phase !== "number" || drawnNumber === null) return;
-            cabinetTitle.textContent = `請按下第 ${drawnNumber} 號抽屜取出籤紙`;
-            drawers.forEach(drawer => {
-                const isDrawnNumber = Number(drawer.dataset.drawer) === drawnNumber;
-                drawer.disabled = !isDrawnNumber;
-                drawer.classList.toggle("is-selected", isDrawnNumber);
-                drawer.setAttribute("aria-label", `第 ${drawer.dataset.drawer} 號抽屜${isDrawnNumber ? "，點擊取籤" : ""}`);
-            });
-            setCylinderEnabled(false);
-            showStep(3);
-        });
+        continueToDrawer.addEventListener("click", () => { // 綁定前往籤櫃步驟的按鈕。
+            if (phase !== "number" || drawnNumber === null) return; // 尚未抽出籤號時不允許進入籤櫃步驟。
+            cabinetTitle.textContent = `請按下第 ${drawnNumber} 號抽屜取出籤紙`; // 指示使用者要按下的抽屜號碼。
+            drawers.forEach(drawer => { // 逐一設定籤櫃內的抽屜狀態。
+                const isDrawnNumber = Number(drawer.dataset.drawer) === drawnNumber; // 判斷抽屜號碼是否符合抽出的籤號。
+                drawer.disabled = !isDrawnNumber; // 只啟用與籤號相同的抽屜。
+                drawer.classList.toggle("is-selected", isDrawnNumber); // 標示可取籤的正確抽屜。
+                drawer.setAttribute("aria-label", `第 ${drawer.dataset.drawer} 號抽屜${isDrawnNumber ? "，點擊取籤" : ""}`); // 更新各抽屜的無障礙提示。
+            }); // 結束籤櫃抽屜狀態更新。
+            setCylinderEnabled(false); // 進入籤櫃步驟後停用籤筒。
+            showStep(3); // 顯示第三步取籤畫面。
+        }); // 結束前往籤櫃按鈕事件。
 
-        function revealFortune(drawerNumber) {
-            if (phase !== "number" || drawerNumber !== drawnNumber) return;
-            const pool = selectedMood === "good" ? goodRoasts : badPraises;
-            const fortune = pool[drawnNumber - 1];
-            drawers.forEach(drawer => {
-                const isOpenDrawer = Number(drawer.dataset.drawer) === drawerNumber;
-                drawer.classList.toggle("is-open", isOpenDrawer);
-                drawer.disabled = true;
-                if (isOpenDrawer) {
-                    drawer.setAttribute("aria-label", `第 ${drawnNumber} 號抽屜，籤紙已取出`);
-                }
-            });
-            document.getElementById("resultKind").textContent = `第 ${drawnNumber} 號籤・今日運勢`;
-            document.getElementById("resultSeal").textContent =
-                selectedMood === "good" ? "笑" : "暖";
-            document.getElementById("resultText").textContent = fortune[0];
-            document.getElementById("resultAdvice").textContent = fortune[1];
-            phase = "result";
-            drawButton.disabled = true;
-            cabinetTitle.textContent = `第 ${drawnNumber} 號籤紙已取出`;
-            resultCard.setAttribute("aria-hidden", "false");
-            resultCard.classList.add("is-visible");
-        }
+        function revealFortune(drawerNumber) { // 開啟正確抽屜並顯示對應籤文。
+            if (phase !== "number" || drawerNumber !== drawnNumber) return; // 只允許在抽出籤號後開啟相同號碼抽屜。
+            const pool = selectedMood === "good" ? goodRoasts : badPraises; // 依先前選擇的心情取得籤文清單。
+            const fortune = pool[drawnNumber - 1]; // 依籤號取得籤詩與建議內容。
+            drawers.forEach(drawer => { // 逐一更新所有抽屜的開啟狀態。
+                const isOpenDrawer = Number(drawer.dataset.drawer) === drawerNumber; // 判斷目前抽屜是否為使用者開啟的抽屜。
+                drawer.classList.toggle("is-open", isOpenDrawer); // 只為正確抽屜套用開啟樣式。
+                drawer.disabled = true; // 籤紙顯示期間停用所有抽屜。
+                if (isOpenDrawer) { // 如果目前抽屜是已開啟的抽屜。
+                    drawer.setAttribute("aria-label", `第 ${drawnNumber} 號抽屜，籤紙已取出`); // 更新抽屜的無障礙狀態描述。
+                } // 結束已開啟抽屜的說明更新。
+            }); // 結束所有抽屜狀態更新。
+            document.getElementById("resultKind").textContent = `第 ${drawnNumber} 號籤・今日運勢`; // 顯示籤號與結果類別。
+            document.getElementById("resultSeal").textContent = // 設定結果卡上的心情印記。
+                selectedMood === "good" ? "笑" : "暖"; // 心情好顯示「笑」，心情不好顯示「暖」。
+            document.getElementById("resultText").textContent = fortune[0]; // 顯示抽中的籤詩內容。
+            document.getElementById("resultAdvice").textContent = fortune[1]; // 顯示抽中的籤文建議。
+            phase = "result"; // 將流程階段標記為結果已顯示。
+            drawButton.disabled = true; // 顯示籤文時停用搖籤按鈕。
+            cabinetTitle.textContent = `第 ${drawnNumber} 號籤紙已取出`; // 更新籤櫃標題為取籤完成狀態。
+            resultCard.setAttribute("aria-hidden", "false"); // 讓輔助工具讀取結果卡內容。
+            resultCard.classList.add("is-visible"); // 顯示籤文結果卡。
+        } // 結束顯示籤文函式。
 
-        drawers.forEach(drawer => {
-            drawer.addEventListener("click", () => {
-                revealFortune(Number(drawer.dataset.drawer));
-            });
-        });
+        drawers.forEach(drawer => { // 為每個籤櫃抽屜綁定點擊事件。
+            drawer.addEventListener("click", () => { // 使用者按下抽屜時執行。
+                revealFortune(Number(drawer.dataset.drawer)); // 將抽屜號碼傳入函式以開啟正確籤紙。
+            }); // 結束單一抽屜點擊事件。
+        }); // 結束所有抽屜事件綁定。
 
-        backToShake.addEventListener("click", () => {
-            if (phase === "number") {
-                setCylinderEnabled(true);
-                drawButton.disabled = false;
-                showStep(2);
-            }
-        });
+        backToShake.addEventListener("click", () => { // 綁定返回搖籤步驟的按鈕。
+            if (phase === "number") { // 只有已抽出籤號時允許返回。
+                setCylinderEnabled(true); // 重新啟用籤筒。
+                drawButton.disabled = false; // 重新啟用搖籤按鈕。
+                showStep(2); // 返回第二步搖籤畫面。
+            } // 結束返回搖籤條件判斷。
+        }); // 結束返回搖籤按鈕事件。
 
-        drawButton.addEventListener("click", drawFortune);
-        cylinder.addEventListener("click", drawFortune);
-        cylinder.addEventListener("keydown", event => {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                drawFortune();
-            }
-        });
-        document.getElementById("againButton").addEventListener("click", () => {
-            resultCard.classList.remove("is-visible");
-            resultCard.setAttribute("aria-hidden", "true");
-            drawers.forEach(drawer => {
-                drawer.classList.remove("is-open", "is-selected");
-                drawer.disabled = true;
-                drawer.setAttribute("aria-label", `第 ${drawer.dataset.drawer} 號抽屜`);
-            });
-            cabinetTitle.textContent = "請按下同號抽屜取籤";
-            numberStick.classList.remove("is-visible");
-            setCylinderEnabled(false);
-            document.getElementById("stickNumber").textContent = "";
-            document.getElementById("drawerNumber").textContent = "";
-            shakeStatus.textContent = "點擊籤筒或按下按鈕，抽出你的數字籤。";
-            selectedMood = null;
-            drawnNumber = null;
-            phase = "mood";
-            continueToShake.disabled = true;
-            continueToDrawer.hidden = true;
-            continueToDrawer.disabled = true;
-            drawButton.textContent = "搖動求籤";
-            drawButton.disabled = false;
-            backToMood.disabled = false;
-            moodCards.forEach(item => item.setAttribute("aria-checked", "false"));
-            showStep(1);
-        });
+        drawButton.addEventListener("click", drawFortune); // 按下搖籤按鈕時執行抽籤。
+        cylinder.addEventListener("click", drawFortune); // 點擊籤筒時也執行抽籤。
+        cylinder.addEventListener("keydown", event => { // 監聽籤筒上的鍵盤操作。
+            if (event.key === "Enter" || event.key === " ") { // 允許使用 Enter 或空白鍵啟動籤筒。
+                event.preventDefault(); // 阻止空白鍵造成頁面捲動。
+                drawFortune(); // 使用鍵盤操作時執行抽籤。
+            } // 結束鍵盤按鍵判斷。
+        }); // 結束籤筒鍵盤事件。
+        document.getElementById("againButton").addEventListener("click", () => { // 綁定重新求籤按鈕。
+            resultCard.classList.remove("is-visible"); // 隱藏目前的籤文結果卡。
+            resultCard.setAttribute("aria-hidden", "true"); // 將隱藏狀態告知輔助工具。
+            drawers.forEach(drawer => { // 逐一重設所有籤櫃抽屜。
+                drawer.classList.remove("is-open", "is-selected"); // 移除抽屜開啟與選取樣式。
+                drawer.disabled = true; // 重新停用抽屜，等待下一次抽籤。
+                drawer.setAttribute("aria-label", `第 ${drawer.dataset.drawer} 號抽屜`); // 還原抽屜的基本無障礙名稱。
+            }); // 結束抽屜重設。
+            cabinetTitle.textContent = "請按下同號抽屜取籤"; // 還原籤櫃初始提示文字。
+            numberStick.classList.remove("is-visible"); // 隱藏抽出的籤枝。
+            setCylinderEnabled(false); // 在選擇新心情前停用籤筒。
+            document.getElementById("stickNumber").textContent = ""; // 清空籤枝上的籤號。
+            document.getElementById("drawerNumber").textContent = ""; // 清空籤櫃畫面上的籤號。
+            shakeStatus.textContent = "點擊籤筒或按下按鈕，抽出你的數字籤。"; // 還原搖籤提示文字。
+            selectedMood = null; // 清除先前選取的心情。
+            drawnNumber = null; // 清除先前抽出的籤號。
+            phase = "mood"; // 將流程階段重設為選擇心情。
+            continueToShake.disabled = true; // 尚未選擇新心情前停用繼續按鈕。
+            continueToDrawer.hidden = true; // 隱藏前往籤櫃按鈕。
+            continueToDrawer.disabled = true; // 停用前往籤櫃按鈕。
+            drawButton.textContent = "搖動求籤"; // 還原搖籤按鈕文字。
+            drawButton.disabled = false; // 重新啟用搖籤按鈕。
+            backToMood.disabled = false; // 重新啟用返回選心情按鈕。
+            moodCards.forEach(item => item.setAttribute("aria-checked", "false")); // 清除所有心情卡的選取狀態。
+            showStep(1); // 返回第一步，開始新的求籤流程。
+        }); // 結束重新求籤按鈕事件。
 
-        document.getElementById("closeResult").addEventListener("click", () => {
-            resultCard.classList.remove("is-visible");
-            resultCard.setAttribute("aria-hidden", "true");
-            phase = "number";
-            const selectedDrawer = document.querySelector(`.fortune-drawer[data-drawer="${drawnNumber}"]`);
-            selectedDrawer.classList.remove("is-open");
-            selectedDrawer.disabled = false;
-            selectedDrawer.setAttribute("aria-label", `第 ${drawnNumber} 號抽屜，點擊查看籤紙`);
-            cabinetTitle.textContent = `按下第 ${drawnNumber} 號抽屜查看籤紙`;
-            setCylinderEnabled(false);
-            drawButton.disabled = false;
-        });
+        document.getElementById("closeResult").addEventListener("click", () => { // 綁定關閉籤文結果按鈕。
+            resultCard.classList.remove("is-visible"); // 關閉籤文結果卡。
+            resultCard.setAttribute("aria-hidden", "true"); // 將結果卡隱藏狀態告知輔助工具。
+            phase = "number"; // 將流程恢復為可重新查看籤文的狀態。
+            const selectedDrawer = document.querySelector(`.fortune-drawer[data-drawer="${drawnNumber}"]`); // 找出對應抽出的籤號的抽屜。
+            selectedDrawer.classList.remove("is-open"); // 將正確抽屜恢復為關閉外觀。
+            selectedDrawer.disabled = false; // 重新啟用正確抽屜以供再次查看。
+            selectedDrawer.setAttribute("aria-label", `第 ${drawnNumber} 號抽屜，點擊查看籤紙`); // 說明此抽屜可以再次查看籤紙。
+            cabinetTitle.textContent = `按下第 ${drawnNumber} 號抽屜查看籤紙`; // 提示使用者可再次開啟相同抽屜。
+            setCylinderEnabled(false); // 顯示籤櫃時停用籤筒操作。
+            drawButton.disabled = false; // 允許返回搖籤步驟後重新抽籤。
+        }); // 結束關閉結果按鈕事件。
 
-        showStep(1);
+        showStep(1); // 頁面載入後顯示第一步選擇心情。
     </script>
 </body>
 </html>

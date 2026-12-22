@@ -57,53 +57,57 @@
         </footer>
     </main>
     <script>
+        // 建立轉盤上的餐點資料，供隨機抽選與結果顯示使用。
         const foods = [
-            { name: "拉麵", emoji: "🍜" },
-            { name: "咖哩", emoji: "🍛" },
-            { name: "壽司", emoji: "🍣" },
-            { name: "水餃", emoji: "🥟" },
-            { name: "漢堡", emoji: "🍔" },
-            { name: "披薩", emoji: "🍕" },
-            { name: "便當", emoji: "🍱" },
-            { name: "沙拉", emoji: "🥗" }
-        ];
-        const foodWheel = document.getElementById("foodWheel");
-        const spinFoodButton = document.getElementById("spinFoodButton");
-        const foodResultStatus = document.getElementById("foodResultStatus");
-        const foodPlate = document.getElementById("foodPlate");
-        const plateEmpty = document.getElementById("plateEmpty");
-        const plateResult = document.getElementById("plateResult");
-        let currentRotation = 0;
-        let pendingFood = null;
+            { name: "拉麵", emoji: "🍜" }, // 設定拉麵名稱與對應圖示。
+            { name: "咖哩", emoji: "🍛" }, // 設定咖哩名稱與對應圖示。
+            { name: "壽司", emoji: "🍣" }, // 設定壽司名稱與對應圖示。
+            { name: "水餃", emoji: "🥟" }, // 設定水餃名稱與對應圖示。
+            { name: "漢堡", emoji: "🍔" }, // 設定漢堡名稱與對應圖示。
+            { name: "披薩", emoji: "🍕" }, // 設定披薩名稱與對應圖示。
+            { name: "便當", emoji: "🍱" }, // 設定便當名稱與對應圖示。
+            { name: "沙拉", emoji: "🥗" } // 設定沙拉名稱與對應圖示。
+        ]; // 結束餐點資料清單。
+        const foodWheel = document.getElementById("foodWheel"); // 取得會旋轉的轉盤元素。
+        const spinFoodButton = document.getElementById("spinFoodButton"); // 取得開始轉盤按鈕。
+        const foodResultStatus = document.getElementById("foodResultStatus"); // 取得顯示抽選狀態的文字區。
+        const foodPlate = document.getElementById("foodPlate"); // 取得顯示餐點的盤子。
+        const plateEmpty = document.getElementById("plateEmpty"); // 取得盤子尚未上菜時的提示文字。
+        const plateResult = document.getElementById("plateResult"); // 取得盤子上的餐點結果文字。
+        let currentRotation = 0; // 記錄轉盤目前累積旋轉的角度。
+        let pendingFood = null; // 暫存本次抽中的餐點，等轉盤停止後再顯示。
 
-        spinFoodButton.addEventListener("click", () => {
-            const selectedIndex = Math.floor(Math.random() * foods.length);
-            pendingFood = foods[selectedIndex];
+        spinFoodButton.addEventListener("click", () => { // 按下按鈕時開始抽選餐點。
+            const selectedIndex = Math.floor(Math.random() * foods.length); // 隨機取得餐點清單中的索引。
+            pendingFood = foods[selectedIndex]; // 儲存本次抽中的餐點。
 
-            const desiredRotation = (360 - (selectedIndex * 45 + 22.5) + 360) % 360;
-            const currentOrientation = ((currentRotation % 360) + 360) % 360;
-            currentRotation += 360 * 5 + ((desiredRotation - currentOrientation + 360) % 360);
-            foodWheel.style.transform = `rotate(${currentRotation}deg)`;
+            const desiredRotation = (360 - (selectedIndex * 45 + 22.5) + 360) % 360; // 計算抽中餐點轉到指標位置所需角度。
+            const currentOrientation = ((currentRotation % 360) + 360) % 360; // 將累積角度換算成目前一圈內的角度。
+            currentRotation += 360 * 5 + ((desiredRotation - currentOrientation + 360) % 360); // 至少多轉五圈並停在抽中的餐點。
+            foodWheel.style.transform = `rotate(${currentRotation}deg)`; // 套用新的角度，啟動轉盤旋轉動畫。
+            foodWheel.querySelectorAll(".food-wheel-item, .food-wheel-center").forEach(item => { // 逐一處理轉盤上的餐點與中央標記。
+                item.style.setProperty("--counter-rotation", `${-currentRotation}deg`); // 反向旋轉內容，讓圖示和文字保持正向。
+            }); // 結束所有轉盤內容的反向旋轉設定。
 
-            spinFoodButton.disabled = true;
-            foodWheel.setAttribute("aria-busy", "true");
-            foodResultStatus.textContent = "轉盤轉動中，準備上菜……";
-        });
+            spinFoodButton.disabled = true; // 轉盤旋轉期間停用按鈕，避免重複觸發抽選。
+            foodWheel.setAttribute("aria-busy", "true"); // 告知輔助工具轉盤目前正在忙碌。
+            foodResultStatus.textContent = "轉盤轉動中，準備上菜……"; // 顯示轉盤正在旋轉的提示。
+        }); // 結束開始轉盤按鈕的點擊事件。
 
-        foodWheel.addEventListener("transitionend", event => {
-            if (event.propertyName !== "transform" || !pendingFood) {
-                return;
-            }
+        foodWheel.addEventListener("transitionend", event => { // 監聽轉盤的 CSS 旋轉動畫結束。
+            if (event.target !== foodWheel || event.propertyName !== "transform" || !pendingFood) { // 忽略子元素動畫或非旋轉動畫事件。
+                return; // 條件不符合時不更新抽選結果。
+            } // 結束動畫事件的有效性檢查。
 
-            plateEmpty.hidden = true;
-            plateResult.textContent = `${pendingFood.emoji} ${pendingFood.name}`;
-            plateResult.hidden = false;
-            foodPlate.setAttribute("aria-label", `盤子上放著${pendingFood.name}`);
-            foodResultStatus.textContent = `今天就吃 ${pendingFood.name} 吧！`;
-            spinFoodButton.disabled = false;
-            foodWheel.removeAttribute("aria-busy");
-            pendingFood = null;
-        });
+            plateEmpty.hidden = true; // 隱藏盤子上的空盤提示。
+            plateResult.textContent = `${pendingFood.emoji} ${pendingFood.name}`; // 將抽中的餐點圖示與名稱放到盤子上。
+            plateResult.hidden = false; // 顯示盤子上的餐點結果。
+            foodPlate.setAttribute("aria-label", `盤子上放著${pendingFood.name}`); // 更新盤子的無障礙文字說明。
+            foodResultStatus.textContent = `今天就吃 ${pendingFood.name} 吧！`; // 顯示本次抽選結果。
+            spinFoodButton.disabled = false; // 轉盤停止後重新啟用按鈕。
+            foodWheel.removeAttribute("aria-busy"); // 移除轉盤忙碌狀態。
+            pendingFood = null; // 清除暫存結果，準備下一次抽選。
+        }); // 結束轉盤動畫完成事件。
     </script>
 </body>
 </html>

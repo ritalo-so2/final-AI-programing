@@ -1470,7 +1470,8 @@ food-picker-intro > p:last-child {
    font-size: 11px;
    font-weight: 600;
    line-height: 1.35;
-   transform: translate(-50%, -50%);
+   transform: translate(-50%, -50%) rotate(var(--counter-rotation, 0deg));
+   transition: transform 5s cubic-bezier(0.12, 0.72, 0.12, 1);
 }
 
 .food-wheel-item > span:first-child {
@@ -1480,11 +1481,11 @@ food-picker-intro > p:last-child {
 
 .food-wheel-item:nth-child(1) { top: 17%; left: 62%; }
 .food-wheel-item:nth-child(2) { top: 35%; left: 82%; }
-.food-wheel-item:nth-child(3) { top: 65%; left: 85%; }
+.food-wheel-item:nth-child(3) { top: 63%; left: 80%; }
 .food-wheel-item:nth-child(4) { top: 82%; left: 63%; }
 .food-wheel-item:nth-child(5) { top: 82%; left: 37%; }
 .food-wheel-item:nth-child(6) { top: 65%; left: 18%; }
-.food-wheel-item:nth-child(7) { top: 35%; left: 18%; }
+.food-wheel-item:nth-child(7) { top: 38%; left: 18%; }
 .food-wheel-item:nth-child(8) { top: 18%; left: 37%; }
 .food-wheel-center {
    width: 58px;
@@ -1501,7 +1502,8 @@ food-picker-intro > p:last-child {
    font-family: "Noto Serif TC", serif;
    font-size: 24px;
    font-weight: 900;
-   transform: translate(-50%, -50%);
+   transform: translate(-50%, -50%) rotate(var(--counter-rotation, 0deg));
+   transition: transform 5s cubic-bezier(0.12, 0.72, 0.12, 1);
    box-shadow: 0 2px 8px rgba(32, 43, 43, 0.18);
 }
 
@@ -1588,7 +1590,9 @@ food-picker-intro > p:last-child {
 }
 
 @media (prefers-reduced-motion: reduce) {
-   .food-wheel {
+   .food-wheel,
+   .food-wheel-item,
+   .food-wheel-center {
        transition-duration: 0.01ms;
    }
 }
